@@ -47,6 +47,9 @@ module UCP
 
     class Verifier
       def initialize(profile_url:, keys:, clock: -> { Time.now.to_i })
+        uri = URI.parse(profile_url)
+        raise ConfigurationError unless uri.is_a?(URI::HTTPS) && uri.host && !uri.userinfo && !uri.fragment
+
         @profile = profile_url.dup.freeze
         @keys = keys
         @clock = clock
@@ -73,6 +76,8 @@ module UCP
         input = Input.new(message.headers, @clock.call)
         base = message.base(input.names, input.params)
         keys = Wire.copy(@keys.call(@profile))
+        raise SignatureError unless keys.is_a?(Array) && keys.all?(Hash)
+
         matches = keys.select { |key| key["kid"] == input.kid }
         raise SignatureError unless matches.length == 1
 

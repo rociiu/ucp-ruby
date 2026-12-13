@@ -24,11 +24,16 @@ module UCP
         raise SignatureError
       end
 
-      def public_key(jwk)
+      def check_usage!(jwk)
         raise SignatureError unless jwk["kty"] == "EC" && jwk["crv"] == "P-256" && !jwk.key?("d")
         raise SignatureError unless jwk.fetch("use", "sig") == "sig" && jwk.fetch("alg", "ES256") == "ES256"
-        raise SignatureError unless Array(jwk.fetch("key_ops", ["verify"])).include?("verify")
 
+        operations = jwk.fetch("key_ops", ["verify"])
+        raise SignatureError unless operations.is_a?(Array) && operations.include?("verify")
+      end
+
+      def public_key(jwk)
+        check_usage!(jwk)
         point = "\x04".b + coordinate(jwk.fetch("x")) + coordinate(jwk.fetch("y"))
         asn = OpenSSL::ASN1
         algorithm = asn::Sequence.new(%w[id-ecPublicKey prime256v1].map { |id| asn::ObjectId.new(id) })
