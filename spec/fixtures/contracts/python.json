@@ -1,0 +1,160 @@
+{
+  "invalidMedia0": {
+    "schema": "Media",
+    "valid": false,
+    "payload": {
+      "url": "https://example.com/missing-type.jpg"
+    }
+  },
+  "invalidMedia1": {
+    "schema": "Media",
+    "valid": false,
+    "payload": {
+      "type": "image"
+    }
+  },
+  "invalidMedia2": {
+    "schema": "Media",
+    "valid": false,
+    "payload": {
+      "type": "image",
+      "url": "not-a-valid-url"
+    }
+  },
+  "invalidMedia3": {
+    "schema": "Media",
+    "valid": false,
+    "payload": {
+      "type": "image",
+      "url": "https://example.com/img.jpg",
+      "width": 0
+    }
+  },
+  "invalidMedia4": {
+    "schema": "Media",
+    "valid": false,
+    "payload": {
+      "type": "video",
+      "url": "https://example.com/vid.mp4",
+      "height": 0
+    }
+  },
+  "invalidMedia5": {
+    "schema": "Media",
+    "valid": false,
+    "payload": {
+      "type": "external_video",
+      "url": "https://example.com/vid",
+      "duration": -1
+    }
+  },
+  "invalidMedia6": {
+    "schema": "Media",
+    "valid": false,
+    "payload": {
+      "type": "model_3d",
+      "url": "https://example.com/m.glb",
+      "preview": {}
+    }
+  },
+  "invalidMedia7": {
+    "schema": "Media",
+    "valid": false,
+    "payload": {
+      "type": "image",
+      "url": "https://example.com/img.jpg",
+      "sources": [
+        {
+          "url": "https://example.com/s.jpg",
+          "filesize": 0
+        }
+      ]
+    }
+  },
+  "MediaImage": {
+    "schema": "Media",
+    "valid": true,
+    "payload": {
+      "type": "image",
+      "url": "https://example.com/img.webp",
+      "name": "Front view",
+      "alt_text": "Red sneaker front view",
+      "width": 1200,
+      "height": 800,
+      "preview": {
+        "url": "https://example.com/img-thumb.webp",
+        "width": 300,
+        "height": 200
+      },
+      "sources": [
+        {
+          "url": "https://example.com/img.avif",
+          "mime_type": "image/avif",
+          "format": "avif",
+          "width": 1200,
+          "height": 800,
+          "filesize": 45000
+        }
+      ]
+    }
+  },
+  "MediaVideo": {
+    "schema": "Media",
+    "valid": true,
+    "payload": {
+      "type": "video",
+      "url": "https://example.com/clip.mp4",
+      "duration": 15000,
+      "width": 1920,
+      "height": 1080,
+      "preview": {
+        "url": "https://example.com/clip-poster.jpg",
+        "width": 640,
+        "height": 360
+      },
+      "sources": [
+        {
+          "url": "https://example.com/clip.webm",
+          "mime_type": "video/webm",
+          "format": "webm",
+          "filesize": 1024000
+        }
+      ]
+    }
+  },
+  "MediaExternalVideo": {
+    "schema": "Media",
+    "valid": true,
+    "payload": {
+      "type": "external_video",
+      "url": "https://video.example.com/watch?v=abc",
+      "name": "Product walkthrough",
+      "duration": 90000,
+      "preview": {
+        "url": "https://example.com/ext-poster.jpg"
+      }
+    }
+  },
+  "MediaModel3d": {
+    "schema": "Media",
+    "valid": true,
+    "payload": {
+      "type": "model_3d",
+      "url": "https://example.com/shoe.glb",
+      "alt_text": "3D model of sneaker",
+      "preview": {
+        "url": "https://example.com/shoe-preview.png",
+        "width": 512,
+        "height": 512
+      },
+      "sources": [
+        {
+          "url": "https://example.com/shoe.usdz",
+          "mime_type": "model/vnd.usdz+zip",
+          "format": "usdz",
+          "filesize": 2048000
+        }
+      ]
+    }
+  }
+}

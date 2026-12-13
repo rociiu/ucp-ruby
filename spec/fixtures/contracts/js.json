@@ -1,0 +1,294 @@
+{
+  "openCheckout": {
+    "schema": "Checkout",
+    "valid": true,
+    "payload": {
+      "ucp": {
+        "version": "2026-08-25",
+        "payment_handlers": {}
+      },
+      "id": "chk_123",
+      "status": "incomplete",
+      "currency": "USD",
+      "line_items": [],
+      "totals": [
+        {
+          "type": "total",
+          "amount": 1500
+        }
+      ],
+      "links": [],
+      "com.example.ext": {
+        "loyalty_tier": "gold"
+      }
+    }
+  },
+  "createReq": {
+    "schema": "CheckoutCreateRequest",
+    "valid": true,
+    "payload": {
+      "line_items": [
+        {
+          "item": {
+            "id": "sku_1"
+          },
+          "quantity": 1
+        }
+      ],
+      "com.example.ext": true
+    }
+  },
+  "updateReq": {
+    "schema": "CheckoutUpdateRequest",
+    "valid": true,
+    "payload": {
+      "id": "chk_123",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_1",
+          "item": {
+            "id": "sku_1"
+          },
+          "quantity": 2
+        }
+      ],
+      "payment": {},
+      "com.example.ext": "updated"
+    }
+  },
+  "completeReq": {
+    "schema": "CheckoutCompleteRequest",
+    "valid": true,
+    "payload": {
+      "payment": {
+        "instruments": []
+      },
+      "com.example.ext": 1
+    }
+  },
+  "errorResp": {
+    "schema": "ErrorResponse",
+    "valid": true,
+    "payload": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "error"
+      },
+      "messages": [
+        {
+          "type": "error",
+          "code": "invalid_request",
+          "content": "Invalid field",
+          "severity": "recoverable"
+        }
+      ],
+      "com.example.trace_id": "req_1"
+    }
+  },
+  "instrument": {
+    "schema": "PaymentInstrument",
+    "valid": true,
+    "payload": {
+      "id": "pi_1",
+      "handler_id": "card_1",
+      "type": "card",
+      "display": {
+        "brand": "Visa",
+        "last4": "4242"
+      },
+      "com.example.token": "tok_1"
+    }
+  },
+  "profile": {
+    "schema": "ProfileBusinessSchema",
+    "valid": true,
+    "payload": {
+      "ucp": {
+        "version": "2026-08-25",
+        "services": {
+          "dev.ucp.shopping": [
+            {
+              "version": "2026-08-25",
+              "transport": "rest",
+              "endpoint": "https://merchant.example/ucp"
+            }
+          ]
+        },
+        "payment_handlers": {}
+      }
+    }
+  },
+  "customDestination": {
+    "schema": "FulfillmentDestination",
+    "valid": true,
+    "payload": {
+      "type": "drone_locker",
+      "id": "dst_1",
+      "locker_code": "A4"
+    }
+  },
+  "customMethod": {
+    "schema": "FulfillmentMethod",
+    "valid": true,
+    "payload": {
+      "id": "m_1",
+      "type": "locker_drop",
+      "line_item_ids": [
+        "li_1"
+      ],
+      "carrier_hint": "local"
+    }
+  },
+  "customMedia": {
+    "schema": "Media",
+    "valid": true,
+    "payload": {
+      "type": "hologram",
+      "url": "https://cdn.example/item.holo",
+      "frame_rate": 60
+    }
+  },
+  "shippingCreate": {
+    "schema": "ShippingMethodCreateRequest",
+    "valid": true,
+    "payload": {
+      "type": "shipping",
+      "destinations": [
+        {
+          "street_address": "1 Main St",
+          "address_country": "US"
+        }
+      ]
+    }
+  },
+  "pickupCreate": {
+    "schema": "PickupMethodCreateRequest",
+    "valid": true,
+    "payload": {
+      "type": "pickup"
+    }
+  },
+  "createMethods0": {
+    "schema": "FulfillmentMethodCreateRequest",
+    "valid": true,
+    "payload": {
+      "type": "shipping",
+      "destinations": [
+        {
+          "street_address": "1 Main St",
+          "address_country": "US"
+        }
+      ]
+    }
+  },
+  "createMethods1": {
+    "schema": "FulfillmentMethodCreateRequest",
+    "valid": true,
+    "payload": {
+      "type": "pickup"
+    }
+  },
+  "image": {
+    "schema": "MediaImage",
+    "valid": true,
+    "payload": {
+      "type": "image",
+      "url": "https://cdn.example/a.png"
+    }
+  },
+  "imageNoUrl": {
+    "schema": "MediaImage",
+    "valid": false,
+    "payload": {
+      "type": "image"
+    }
+  },
+  "missingHandlers": {
+    "schema": "Checkout",
+    "valid": false,
+    "payload": {
+      "ucp": {
+        "version": "2026-08-25"
+      },
+      "id": "chk_123",
+      "status": "incomplete",
+      "currency": "USD",
+      "line_items": [],
+      "totals": [
+        {
+          "type": "total",
+          "amount": 1500
+        }
+      ],
+      "links": [],
+      "com.example.ext": {
+        "loyalty_tier": "gold"
+      }
+    }
+  },
+  "missingDestType": {
+    "schema": "FulfillmentDestination",
+    "valid": false,
+    "payload": {
+      "id": "dst_1"
+    }
+  },
+  "numericDestType": {
+    "schema": "FulfillmentDestination",
+    "valid": false,
+    "payload": {
+      "type": 42,
+      "id": "dst_1"
+    }
+  },
+  "validValueConst": {
+    "schema": "ValueConstraint",
+    "valid": true,
+    "payload": {
+      "const": "US"
+    }
+  },
+  "validValueEnum": {
+    "schema": "ValueConstraint",
+    "valid": true,
+    "payload": {
+      "enum": [
+        "US",
+        "CA"
+      ]
+    }
+  },
+  "invalidValueConstraint": {
+    "schema": "ValueConstraint",
+    "valid": false,
+    "payload": {
+      "const": "US",
+      "extra_field": true
+    }
+  },
+  "validRequestConstraints": {
+    "schema": "RequestConstraints",
+    "valid": true,
+    "payload": {
+      "required": [
+        "buyer"
+      ],
+      "properties": {
+        "buyer": {
+          "const": "present"
+        }
+      }
+    }
+  },
+  "invalidRequestConstraints": {
+    "schema": "RequestConstraints",
+    "valid": false,
+    "payload": {
+      "required": [
+        "buyer"
+      ],
+      "unknown_constraint": true
+    }
+  }
+}
