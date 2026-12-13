@@ -3,3 +3,5 @@
 ## 20260825.0.0.pre.1 · Unreleased
 
 Initial offline core for the August 25 shopping specification. Includes generated models, RBS, structural validation, operation metadata, schema rebuild tooling and adapted SDK contracts.
+
+Aligned the release revision with both official 20260825.0.0 SDKs. Added Ask models, POST /ask metadata and the optional Link.id reader. Nested tagged union readers now return concrete models. Use to_h on a parent model for the original wire hashes. Added offline contract cases, a platform profile fixture and CI comparison against pinned SDK artifacts.
