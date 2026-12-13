@@ -8,6 +8,21 @@ RSpec.describe UCP::Extensions do
     end
   end
 
+  it "authenticates a reviewed extension before registration and rejects unsupported active extensions" do
+    http = instance_double(UCP::HTTP)
+    name = "com.example.club"
+    url = "https://example.com/club"
+    registry = described_class::Registry.new
+    expect { registry.validate!({}, capabilities: { name => {} }) }.to raise_error(UCP::UnsupportedCapabilityError)
+    body = JSON.generate(name: name, type: "object")
+    allow(http).to receive(:call).with(method: "GET", url: url).and_return(UCP::HTTP::Response.new(200, {}, body))
+    expect { registry.register_from(name: name, url: url, sha256: "a" * 64, http: http) }
+      .to raise_error(UCP::ConfigurationError)
+    registry.register_from(name: name, url: url, sha256: Digest::SHA256.hexdigest(body), http: http)
+    registry.validate!({}, capabilities: { name => {} })
+    expect { registry.register(name: name, schema: { name: "com.other.club" }) }.to raise_error(UCP::ConfigurationError)
+  end
+
   it "selects an allOf overlay by its root capability" do
     registry = described_class::Registry.new
     root = "dev.ucp.shopping.checkout"

@@ -57,6 +57,7 @@ module UCP
 
   module Extensions
     class Registry
+      def register_from: (name: String, url: String, sha256: String, ?http: _HTTP) -> self
       def register: (name: String, schema: Hash[untyped, untyped]) -> self
       def requirements: () -> registry
       def validate!: (untyped, capabilities: registry, ?root: String?) -> untyped

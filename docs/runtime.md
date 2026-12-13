@@ -53,7 +53,7 @@ extensions.register(
 )
 ```
 
-Pass `extensions:` to Client. Registered whole-payload constraints or root-specific $defs apply alongside core validation in both directions. Local allOf and inclusive requires ranges are supported. Registration rejects references. Unknown fields survive where the base schema permits. The client does not download and compile arbitrary merchant schemas, implement direction-specific vendor annotations or enforce every nested extension rule. Use only profiles covered by the pinned artifact and reviewed local constraints. Full dynamic profile composition remains outside this prerelease.
+For a reviewed remote overlay, call `extensions.register_from(name: name, url: url, sha256: expected_digest)` with a SHA-256 digest obtained independently of discovery. Namespace authority and the pinned bytes are checked before registration. Active third-party extensions need explicit registration. Pass `extensions:` to Client. Registered whole-payload constraints or root-specific $defs apply alongside core validation in both directions. Local allOf and inclusive requires ranges are supported. Registration rejects references. Unknown fields survive where the base schema permits. The client does not download and compile arbitrary merchant schemas, implement direction-specific vendor annotations or enforce every nested extension rule. Use only profiles covered by the pinned artifact and reviewed local constraints. Full dynamic profile composition remains outside this prerelease.
 
 ## Authentication
 

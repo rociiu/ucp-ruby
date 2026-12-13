@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "uri"
+require "digest"
 require "json_schemer"
 
 module UCP
@@ -36,10 +37,25 @@ module UCP
         @lock = Mutex.new
       end
 
+      def register_from(name:, url:, sha256:, http: HTTP.new)
+        Extensions.authorize!(name, url)
+        raise ConfigurationError unless /\A[0-9a-f]{64}\z/.match?(sha256)
+
+        response = http.call(method: "GET", url: url)
+        raise ConfigurationError unless response.status == 200 && Digest::SHA256.hexdigest(response.body) == sha256
+
+        schema = JSON.parse(response.body, allow_comments: false, allow_duplicate_key: false)
+        register(name: name, schema: schema)
+      rescue JSON::ParserError
+        raise ConfigurationError, "Invalid extension document"
+      end
+
       def register(name:, schema:)
         Validation.validate!(name, schema: "ReverseDomainName")
         document = Wire.copy(schema)
         raise ConfigurationError unless document.is_a?(Hash)
+
+        raise ConfigurationError if document.key?("name") && document["name"] != name
 
         check_refs(document)
         roots = document.fetch("$defs", {}).select { |key, _| key.include?(".") }
@@ -59,7 +75,11 @@ module UCP
         data = Wire.copy(payload)
         return unless data.is_a?(Hash)
 
-        @lock.synchronize { @schemas.dup }.each do |name, (_, validators)|
+        schemas = @lock.synchronize { @schemas.dup }
+        capabilities.each_key do |name|
+          raise UnsupportedCapabilityError unless name.start_with?("dev.ucp.") || schemas.key?(name)
+        end
+        schemas.each do |name, (_, validators)|
           next unless data.key?(name) || capabilities.key?(name)
 
           raise UnsupportedCapabilityError unless capabilities.key?(name)
