@@ -40,6 +40,7 @@ module UCP
       Validation.validate!(@platform, schema: "ProfilePlatformSchema") if @platform
       @extensions = options.delete(:extensions) || Extensions::Registry.new
       @discovery = options.delete(:discovery) || Discovery.new(http: http)
+      @logger = options.delete(:logger)
       @transport = Transports::REST.new(profile_url: @platform_url, http: http, **options)
       @checkout = Checkout.new(self, "checkout")
       @cart = Sessions.new(self, "cart")
@@ -66,6 +67,22 @@ module UCP
 
     def call(name, id: nil, payload: nil, idempotency_key: nil)
       operation = Operation.new(name)
+      log(operation, "started")
+      result = perform(operation, id, payload, idempotency_key)
+      log(operation, "succeeded")
+      result
+    rescue Error => e
+      log(operation, "failed", e.class.name) if operation
+      raise
+    end
+
+    private
+
+    def log(operation, outcome, error = nil)
+      @logger&.info({ operation: operation.name, outcome: outcome, error: error }.compact.freeze)
+    end
+
+    def perform(operation, id, payload, idempotency_key)
       result = negotiate
       raise UnsupportedCapabilityError unless result.capabilities.dig(operation.capability, "version") == SPEC_VERSION
 
@@ -79,8 +96,6 @@ module UCP
       @extensions.validate!(response, capabilities: active, root: operation.capability)
       response
     end
-
-    private
 
     def endpoint(result, operation)
       services = result.services.fetch(operation.service, [])

@@ -14,7 +14,7 @@ module UCP
     attr_reader :name, :method, :service, :capability, :path
 
     def initialize(name)
-      @name = name.to_s
+      @name = name.to_s.dup.freeze
       section, @path, verb = INDEX.fetch(@name) { raise UnsupportedCapabilityError }
       raise UnsupportedCapabilityError unless section == "paths"
 
@@ -28,7 +28,7 @@ module UCP
       uri = URI.parse(endpoint)
       raise ConfigurationError if uri.query || uri.fragment || uri.userinfo || !uri.host
       raise ConfigurationError unless path.include?("{id}") == !id.nil?
-      raise ConfigurationError if id && (!id.is_a?(String) || ["", ".", ".."].include?(id))
+      raise ConfigurationError unless id.nil? || (id.is_a?(String) && !["", ".", ".."].include?(id))
 
       escaped = URI.encode_www_form_component(id.to_s).gsub("+", "%20")
       uri.path = uri.path.delete_suffix("/") + path.sub("{id}", escaped)

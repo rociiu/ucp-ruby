@@ -35,6 +35,18 @@ RSpec.describe UCP::Client do
     expect(client.inspect).not_to include(url)
   end
 
+  it "limits structured logs to operation names, outcomes and exception classes" do
+    events = []
+    logger = double("logger")
+    allow(logger).to receive(:info) { |entry| events << entry }
+    logged = described_class.new(business_url: url, platform: profile(true), logger: logger,
+                                 platform_profile_url: "https://agent.example", http: http)
+    allow(http).to receive(:call).and_return(UCP::HTTP::Response.new(200, {}, JSON.generate(profile(false))))
+    expect { logged.cart.get("private-id") }.to raise_error(UCP::UnsupportedCapabilityError)
+    expect(events).to eq([{ operation: "get_cart", outcome: "started" },
+                          { operation: "get_cart", outcome: "failed", error: "UCP::UnsupportedCapabilityError" }])
+  end
+
   it "keeps mutation operations explicit" do
     expect(client).to receive(:call).with("create_checkout", payload: {}, idempotency_key: nil)
     expect(client).to receive(:call).with("update_cart", id: "a", payload: {}, idempotency_key: nil)
