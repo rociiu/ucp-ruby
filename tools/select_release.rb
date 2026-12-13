@@ -13,7 +13,9 @@ output, status = Open3.capture2("git", "ls-remote", "--tags", lock.fetch("reposi
 abort "Cannot resolve release" unless status.success?
 refs = output.lines.to_h { |line| line.split.reverse }
 sha = refs.fetch("#{ref}^{}") { refs.fetch(ref) }
+exit if version == lock.fetch("version") && lock["ucp_ref"]
 abort "Tag moved" if version == lock.fetch("version") && sha != lock.fetch("ucp_sha")
+lock.delete("ucp_ref")
 lock.merge!("tag" => tag, "ucp_sha" => sha, "version" => version)
 File.write("ucp-lock.json", JSON.pretty_generate(lock) << "\n")
 file = "lib/ucp/version.rb"

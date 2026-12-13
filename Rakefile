@@ -54,7 +54,7 @@ namespace :schemas do
         files.each { |file, source| File.write(file, source) }
         File.write("ucp-lock.json", "#{JSON.pretty_generate(lock.merge('sha256' => checksums))}\n")
       else
-        abort "Checksum drift" unless checksums == lock.fetch("sha256")
+        abort "Checksum drift" unless checksums == JSON.parse(File.read("ucp-lock.json")).fetch("sha256")
         files.each { |file, source| abort "Stale #{file}" unless File.read(file) == source }
       end
     end

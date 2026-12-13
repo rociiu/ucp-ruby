@@ -113,6 +113,26 @@ module UCP
       def initialize: (::Hash[untyped, untyped]) -> void
                     | (?meta: (Meta)?, **untyped) -> void
     end
+    # #/components/schemas/AskRequest
+    class AskRequest < UCP::Model
+      def context: () -> (Context)?
+      def conversation: () -> (Conversation)?
+      def ids: () -> (::Array[::String])?
+      def query: () -> (::String)?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?context: (Context)?, ?conversation: (Conversation)?, ?ids: (::Array[::String])?, ?query: (::String)?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/AskResponse
+    class AskResponse < UCP::Model
+      def answer: () -> (::Hash[::String, untyped])?
+      def conversation: () -> (Conversation)?
+      def links: () -> (::Array[Link])?
+      def messages: () -> (::Array[Message])?
+      def ucp: () -> (ResponseAskSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?answer: (::Hash[::String, untyped])?, ?conversation: (Conversation)?, ?links: (::Array[Link])?, ?messages: (::Array[Message])?, ?ucp: (ResponseAskSchema)?, **untyped) -> void
+    end
     # #/components/schemas/Attribution
     class Attribution < UCP::Model
     end
@@ -574,6 +594,13 @@ module UCP
       def postal_code: () -> (::String)?
       def initialize: (::Hash[untyped, untyped]) -> void
                     | (?address_country: (::String)?, ?address_region: (::String)?, ?currency: (::String)?, ?eligibility: (::Array[::String])?, ?intent: (::String)?, ?language: (::String)?, ?location: (::String)?, ?payment: (::Array[::Hash[::String, untyped]])?, ?postal_code: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Conversation
+    class Conversation < UCP::Model
+      def expires_at: () -> (::String)?
+      def id: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?expires_at: (::String)?, ?id: (::String)?, **untyped) -> void
     end
     # #/components/schemas/DailyHour
     class DailyHour < UCP::Model
@@ -1163,11 +1190,12 @@ module UCP
     end
     # #/components/schemas/Link
     class Link < UCP::Model
+      def id: () -> (::String)?
       def title: () -> (::String)?
       def type: () -> (::String)?
       def url: () -> (::String)?
       def initialize: (::Hash[untyped, untyped]) -> void
-                    | (?title: (::String)?, ?type: (::String)?, ?url: (::String)?, **untyped) -> void
+                    | (?id: (::String)?, ?title: (::String)?, ?type: (::String)?, ?url: (::String)?, **untyped) -> void
     end
     # #/components/schemas/Locality
     class Locality < UCP::Model
@@ -1975,6 +2003,17 @@ module UCP
       def protocol: () -> (VersionConstraint)?
       def initialize: (::Hash[untyped, untyped]) -> void
                     | (?capabilities: (::Hash[::String, untyped])?, ?protocol: (VersionConstraint)?, **untyped) -> void
+    end
+    # #/components/schemas/ResponseAskSchema
+    class ResponseAskSchema < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> ("success" | "error")?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: ("success" | "error")?, ?version: (::String)?, **untyped) -> void
     end
     # #/components/schemas/ResponseCartSchema
     class ResponseCartSchema < UCP::Model

@@ -17,6 +17,8 @@
     "Ap2WithMerchantAuthorization",
     "AppliedDiscount",
     "Arguments",
+    "AskRequest",
+    "AskResponse",
     "Attribution",
     "Availability",
     "AvailablePaymentInstrument",
@@ -66,6 +68,7 @@
     "ConstraintTarget",
     "ContentPart",
     "Context",
+    "Conversation",
     "DailyHour",
     "Description",
     "DetailOptionValue",
@@ -224,6 +227,7 @@
     "Rating",
     "RequestConstraints",
     "Requires",
+    "ResponseAskSchema",
     "ResponseCartSchema",
     "ResponseCatalogSchema",
     "ResponseCheckoutSchema",
@@ -269,6 +273,11 @@
     "WarningCode"
   ],
   "operations": {
+    "ask_business": [
+      "paths",
+      "/ask",
+      "post"
+    ],
     "cancel_cart": [
       "paths",
       "/carts/{id}/cancel",

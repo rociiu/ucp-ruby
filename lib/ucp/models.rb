@@ -178,6 +178,44 @@ module UCP
       end
       FIELDS = {"meta" => "meta"}.freeze
     end
+    # #/components/schemas/AskRequest
+    class AskRequest < UCP::Model
+      def context
+        read("context", Context, false)
+      end
+      def conversation
+        read("conversation", Conversation, false)
+      end
+      def ids
+        read("ids", nil, true)
+      end
+      def query
+        read("query", nil, false)
+      end
+      def signals
+        read("signals", Signals, false)
+      end
+      FIELDS = {"context" => "context", "conversation" => "conversation", "ids" => "ids", "query" => "query", "signals" => "signals"}.freeze
+    end
+    # #/components/schemas/AskResponse
+    class AskResponse < UCP::Model
+      def answer
+        read("answer", nil, false)
+      end
+      def conversation
+        read("conversation", Conversation, false)
+      end
+      def links
+        read("links", Link, true)
+      end
+      def messages
+        read("messages", Message, true)
+      end
+      def ucp
+        read("ucp", ResponseAskSchema, false)
+      end
+      FIELDS = {"answer" => "answer", "conversation" => "conversation", "links" => "links", "messages" => "messages", "ucp" => "ucp"}.freeze
+    end
     # #/components/schemas/Attribution
     class Attribution < UCP::Model
       FIELDS = {}.freeze
@@ -1059,6 +1097,16 @@ module UCP
         read("postal_code", nil, false)
       end
       FIELDS = {"address_country" => "address_country", "address_region" => "address_region", "currency" => "currency", "eligibility" => "eligibility", "intent" => "intent", "language" => "language", "location" => "location", "payment" => "payment", "postal_code" => "postal_code"}.freeze
+    end
+    # #/components/schemas/Conversation
+    class Conversation < UCP::Model
+      def expires_at
+        read("expires_at", nil, false)
+      end
+      def id
+        read("id", nil, false)
+      end
+      FIELDS = {"expires_at" => "expires_at", "id" => "id"}.freeze
     end
     # #/components/schemas/DailyHour
     class DailyHour < UCP::Model
@@ -2144,6 +2192,9 @@ module UCP
     end
     # #/components/schemas/Link
     class Link < UCP::Model
+      def id
+        read("id", nil, false)
+      end
       def title
         read("title", nil, false)
       end
@@ -2153,7 +2204,7 @@ module UCP
       def url
         read("url", nil, false)
       end
-      FIELDS = {"title" => "title", "type" => "type", "url" => "url"}.freeze
+      FIELDS = {"id" => "id", "title" => "title", "type" => "type", "url" => "url"}.freeze
     end
     # #/components/schemas/Locality
     class Locality < UCP::Model
@@ -3627,6 +3678,28 @@ module UCP
         read("protocol", VersionConstraint, false)
       end
       FIELDS = {"capabilities" => "capabilities", "protocol" => "protocol"}.freeze
+    end
+    # #/components/schemas/ResponseAskSchema
+    class ResponseAskSchema < UCP::Model
+      def capabilities
+        read("capabilities", nil, false)
+      end
+      def map_order
+        read("map_order", MapOrder, false)
+      end
+      def payment_handlers
+        read("payment_handlers", nil, false)
+      end
+      def services
+        read("services", nil, false)
+      end
+      def status
+        read("status", nil, false)
+      end
+      def version
+        read("version", nil, false)
+      end
+      FIELDS = {"capabilities" => "capabilities", "map_order" => "map_order", "payment_handlers" => "payment_handlers", "services" => "services", "status" => "status", "version" => "version"}.freeze
     end
     # #/components/schemas/ResponseCartSchema
     class ResponseCartSchema < UCP::Model

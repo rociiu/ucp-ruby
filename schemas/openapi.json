@@ -1397,6 +1397,99 @@
           }
         }
       }
+    },
+    "/ask": {
+      "servers": [
+        {
+          "url": "{endpoint}",
+          "description": "Business-provided endpoint from UCP discovery profile",
+          "variables": {
+            "endpoint": {
+              "default": "https://business.example.com/ucp",
+              "description": "Obtain from /.well-known/ucp → services[\"dev.ucp.common\"][transport=rest].endpoint"
+            }
+          }
+        }
+      ],
+      "post": {
+        "operationId": "ask_business",
+        "summary": "Ask the business a question",
+        "description": "Ask the Business about its resources, policies, and services, including questions other capabilities cannot answer. Returns a text answer with related links; pass resource identifiers to ground the question in Business resources across commerce domains, such as a product, location, cart, order, or booking.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/authorization"
+          },
+          {
+            "$ref": "#/components/parameters/x_api_key"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/user_agent"
+          },
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          },
+          {
+            "$ref": "#/components/parameters/accept_encoding"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Answer",
+            "headers": {
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "webhooks": {
@@ -2121,6 +2214,93 @@
         },
         "additionalProperties": true,
         "title": "Arguments"
+      },
+      "AskRequest": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Natural-language question."
+          },
+          "conversation": {
+            "$ref": "#/components/schemas/Conversation",
+            "description": "Provide a conversation to continue it on a follow-up; omit to start a new one."
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional identifiers that ground the question in any Business resource. A Business SHOULD accept its own Global IDs (GIDs) and MAY accept recognized secondary identifiers such as SKU, handle, or URL. GIDs self-describe to the Business; a Platform may send them as opaque grounding references. Examples include a product, location, cart, order, or booking."
+          },
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "signals": {
+            "$ref": "#/components/schemas/Signals"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "AskRequest",
+        "additionalProperties": true
+      },
+      "AskResponse": {
+        "type": "object",
+        "properties": {
+          "ucp": {
+            "$ref": "#/components/schemas/ResponseAskSchema"
+          },
+          "answer": {
+            "required": [
+              "plain"
+            ],
+            "description": "Answer provided by the Business. Plain text is required; Markdown and HTML are optional alternative encodings.",
+            "type": "object",
+            "additionalProperties": true,
+            "minProperties": 1,
+            "properties": {
+              "plain": {
+                "type": "string",
+                "description": "Plain text content."
+              },
+              "html": {
+                "type": "string",
+                "description": "HTML-formatted content. Security: Platforms MUST sanitize before rendering—strip scripts, event handlers, and untrusted elements. Treat all rich text as untrusted input."
+              },
+              "markdown": {
+                "type": "string",
+                "description": "Markdown-formatted content."
+              }
+            },
+            "title": "AskResponseAnswer"
+          },
+          "conversation": {
+            "$ref": "#/components/schemas/Conversation",
+            "description": "Business-issued conversation for multi-turn continuation. When returned, the business SHOULD retain its history until `expires_at` (or per its own policy) so a follow-up with the same `id` builds on it. An unresolved `id` starts a new conversation and is noted in `messages`."
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "description": "Optional links and references related to the answer. When a link refers to an addressable UCP resource, the Business SHOULD include its GID in the link's `id`."
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "description": "Errors, warnings, or informational messages about the answer or its grounding."
+          }
+        },
+        "required": [
+          "ucp",
+          "answer"
+        ],
+        "title": "AskResponse",
+        "additionalProperties": true
       },
       "Attribution": {
         "additionalProperties": {
@@ -3865,6 +4045,25 @@
         "title": "Context",
         "description": "Provisional buyer signals for relevance and localization—not authoritative data. Businesses SHOULD use these values when verified inputs (e.g., shipping address) are absent, and MAY ignore or down-rank them if inconsistent with higher-confidence signals (authenticated account, risk detection) or regulatory constraints (export controls). Eligibility and policy enforcement MUST occur at checkout time using binding transaction data. Context SHOULD be non-identifying and can be disclosed progressively—coarse signals early, finer resolution as the session progresses. Higher-resolution data (shipping address, billing address) supersedes context.",
         "type": "object"
+      },
+      "Conversation": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque, business-issued conversation identifier."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "RFC 3339 timestamp after which the conversation context may be discarded. Optional."
+          }
+        },
+        "title": "Conversation",
+        "additionalProperties": true
       },
       "DailyHour": {
         "additionalProperties": true,
@@ -6464,6 +6663,10 @@
           "title": {
             "type": "string",
             "description": "Optional display text for the link. When provided, use this instead of generating from type."
+          },
+          "id": {
+            "type": "string",
+            "description": "Optional identifier for the linked resource when it is an addressable UCP resource (for example, a product or variant), so a platform can act on it through the capability that owns it. Omit for resources without a UCP identifier, such as a policy page."
           }
         },
         "required": [
@@ -9825,6 +10028,72 @@
         },
         "additionalProperties": true,
         "title": "Requires"
+      },
+      "ResponseAskSchema": {
+        "title": "ResponseAskSchema",
+        "description": "UCP metadata for ask responses.",
+        "required": [
+          "version"
+        ],
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "map_order": {
+            "$ref": "#/components/schemas/MapOrder",
+            "description": "Preferred key-traversal order for sibling registry fields inside the root `ucp` envelope (`services`, `capabilities`, and `payment_handlers`)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "error"
+            ],
+            "default": "success",
+            "description": "Application-level status of the UCP operation."
+          },
+          "services": {
+            "type": "object",
+            "description": "Service registry keyed by reverse-domain name.",
+            "propertyNames": {
+              "$ref": "#/components/schemas/ReverseDomainName"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ServiceBase"
+              }
+            }
+          },
+          "capabilities": {
+            "type": "object",
+            "description": "Capability registry keyed by reverse-domain name.",
+            "propertyNames": {
+              "$ref": "#/components/schemas/ReverseDomainName"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/CapabilityResponseSchema"
+              }
+            }
+          },
+          "payment_handlers": {
+            "type": "object",
+            "description": "Payment handler registry keyed by reverse-domain name.",
+            "propertyNames": {
+              "$ref": "#/components/schemas/ReverseDomainName"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PaymentHandlerBase"
+              }
+            }
+          }
+        }
       },
       "ResponseCartSchema": {
         "title": "ResponseCartSchema",

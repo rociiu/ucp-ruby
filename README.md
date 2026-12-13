@@ -42,7 +42,7 @@ The second example is deliberately incomplete. Construction preserves input. Val
 
 ## Coverage
 
-The [inventory](schemas/manifest.json) covers 266 components including cart, catalog, checkout, fulfillment, discounts, orders, locations, profiles and payment structures. It indexes REST operations and an order webhook. This release has no client, discovery, negotiation, signatures, webhook receiver, merchant or transport implementations. Do not process payment data or trust a profile based on schema validation. Limit input sizes and avoid logging payloads.
+The [inventory](schemas/manifest.json) covers 270 components including Ask, cart, catalog, checkout, fulfillment, discounts, orders, locations, profiles and payment structures. It indexes REST operations and an order webhook. This release has no client, discovery, negotiation, signatures, webhook receiver, merchant or transport implementations. Do not process payment data or trust a profile based on schema validation. Limit input sizes and avoid logging payloads.
 
 * [Models and validation](docs/core.md) explains nested data, extensions, unions, RBS and errors.
 * [Research and compatibility](docs/research.md) compares the [tagged spec](https://github.com/Universal-Commerce-Protocol/ucp/tree/v2026-08-25) and official releases.

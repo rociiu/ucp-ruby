@@ -2,8 +2,7 @@
   "channel": "release",
   "version": "2026-08-25",
   "repository": "https://github.com/Universal-Commerce-Protocol/ucp.git",
-  "tag": "v2026-08-25",
-  "ucp_sha": "87dd4b1fcff9105d68173120897237fa784c74ef",
+  "ucp_sha": "cfba1e743f3ef364657b9d4e414f973cadc76f9d",
   "compiler": "https://github.com/Universal-Commerce-Protocol/ucp-schema.git",
   "ucp_schema_version": "2.1.1",
   "compiler_sha": "a95cfabe7dc3b7197ac6445a450aa5c306971e65",
@@ -12,9 +11,10 @@
   "vertical": "shopping",
   "generator": 1,
   "sha256": {
-    "lib/ucp/models.rb": "b99144d83b245d7d75b649c77085dd06028e9de2958059ccefc8f2dca0581262",
-    "sig/models.rbs": "f00ad9d75a8be691e8897a59ad51cb37b0bd408aec096379a42f61bd1dc18e68",
-    "schemas/manifest.json": "71fefca91e67967aeb691edc26d12cf4ef6452e57d75a684c47e2ed07a321b14",
-    "schemas/openapi.json": "ee4c57c714e67ff7bd767bb4193cfbbe8c840b9d0d172fa1debcd9a226bf3707"
-  }
+    "lib/ucp/models.rb": "c80e5eaf8b0eb0310f30fdafac6c155d2194d4ca81c56898cbfea850ed0c88e0",
+    "sig/models.rbs": "c22e22d70bafaaf5c88f1b6934c223fc49ecb3d367a8dd78e169434bac0d9fa1",
+    "schemas/manifest.json": "9354b5d6ee08081c601e66c7e6e42cda225567b1e786b407965e5209dfaefe89",
+    "schemas/openapi.json": "0390d91b31ea7946b5a0ce1ddbdbc54c7716f05df7327220da6a9c8dceb586ed"
+  },
+  "ucp_ref": "release/2026-08-25"
 }
