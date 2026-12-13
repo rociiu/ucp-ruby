@@ -77,3 +77,7 @@ end
 module UCP
   autoload :Extensions, "ucp/extensions"
 end
+
+module UCP
+  autoload :Client, "ucp/client"
+end
