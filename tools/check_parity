@@ -4,16 +4,9 @@ dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
 fetch_sdk() {
   local name=$1 sha=$2 artifact=$3
-  git init -q "$dir/$name"
-  local url="https://github.com/Universal-Commerce-Protocol/$name-sdk.git"
-  for attempt in 1 2 3; do
-    if git -C "$dir/$name" -c http.lowSpeedLimit=1 -c http.lowSpeedTime=15 fetch -q --no-tags --depth=1 "$url" "$sha"; then
-      break
-    fi
-    if [[ $attempt == 3 ]]; then return 1; fi
-  done
-  git -C "$dir/$name" show "$sha:ucp-lock.json" > "$dir/$name-sdk.json"
-  git -C "$dir/$name" show "$sha:$artifact" > "$dir/$name.json"
+  local endpoint="repos/Universal-Commerce-Protocol/$name-sdk/contents"
+  gh api -H 'Accept: application/vnd.github.raw+json' "$endpoint/ucp-lock.json?ref=$sha" > "$dir/$name-sdk.json"
+  gh api -H 'Accept: application/vnd.github.raw+json' "$endpoint/$artifact?ref=$sha" > "$dir/$name.json"
 }
 fetch_sdk python d76790237779a93db7705a295c30b068f941b360 src/ucp_sdk/openapi.json
 fetch_sdk js de521811288632580d5d42b29165f2c5957efe44 src/openapi.json
