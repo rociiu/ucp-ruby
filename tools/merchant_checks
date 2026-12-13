@@ -20,4 +20,5 @@ export PYTHONPATH="$suite:${PYTHONPATH:-}"
 python3 -m pytest -q -rs "$suite/core/binding_test.py" \
   "$suite/core/protocol_test.py::ProtocolTest::test_discovery" \
   "$suite/shopping/checkout/"{protocol,idempotency,lifecycle,totals,credential_response}_test.py \
+  "$suite/shopping/rest/json_bodies_test.py" "$suite/shopping/fulfillment/structure_test.py" \
   "$suite/shopping/cart/cart_test.py" "$suite/shopping/catalog/catalog_test.py"

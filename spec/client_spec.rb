@@ -23,7 +23,7 @@ RSpec.describe UCP::Client do
              when "#{url}/api/checkout-sessions/chk_123" then checkout
              else raise "unexpected destination"
              end
-      UCP::HTTP::Response.new(200, {}, JSON.generate(data))
+      UCP::HTTP::Response.new(200, { "content-type" => "application/json" }, JSON.generate(data))
     end
     expect(client.capabilities.keys).to eq(["dev.ucp.shopping.checkout"])
     threads = Array.new(4) { Thread.new { client.checkout.get("chk_123").id } }

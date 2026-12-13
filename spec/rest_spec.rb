@@ -9,7 +9,7 @@ RSpec.describe UCP::Transports::REST do
   let(:get) { UCP::Operation.new(:get_checkout) }
 
   def response(status, data)
-    UCP::HTTP::Response.new(status, {}, JSON.generate(data))
+    UCP::HTTP::Response.new(status, { "content-type" => "application/json; charset=utf-8" }, JSON.generate(data))
   end
 
   it "maps every REST operation but excludes the webhook" do
@@ -39,6 +39,13 @@ RSpec.describe UCP::Transports::REST do
     expect(rest.inspect).not_to include("agent.example")
   end
 
+  it "rejects JSON-shaped HTML responses" do
+    allow(http).to receive(:call).and_return(UCP::HTTP::Response.new(200, { "content-type" => "text/html" }, "{}"))
+    expect { rest.call(get, endpoint: endpoint, id: "id") }.to raise_error(UCP::ProtocolError) do |error|
+      expect(error.code).to eq("invalid_content_type")
+    end
+  end
+
   it "retries reads once and never replays a write" do
     expect(http).to receive(:call).exactly(3).times.and_raise(UCP::TransportError)
     expect { rest.call(get, endpoint: endpoint, id: "id") }.to raise_error(UCP::TransportError)
@@ -47,9 +54,10 @@ RSpec.describe UCP::Transports::REST do
   end
 
   it "distinguishes transport authentication, business errors and broken responses" do
+    malformed = UCP::HTTP::Response.new(200, { "content-type" => "application/json" }, "{")
     allow(http).to receive(:call).and_return(response(401, {}), response(400, { code: "invalid_request" }),
                                              response(200, []), response(200, {}),
-                                             UCP::HTTP::Response.new(200, {}, "{"))
+                                             malformed)
     request = -> { rest.call(get, endpoint: endpoint, id: "id") }
     expect(&request).to raise_error(UCP::AuthenticationError)
     expect(&request).to raise_error(UCP::ProtocolError) do |e|

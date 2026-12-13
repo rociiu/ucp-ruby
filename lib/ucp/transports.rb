@@ -40,7 +40,7 @@ module UCP
 
       def request_headers(operation, key, body)
         headers = { "UCP-Agent" => @agent, "Request-Id" => SecureRandom.uuid, "Accept" => "application/json" }
-        headers["Content-Type"] = "application/json" if body
+        headers["Content-Type"] = "application/json" if body || operation.method == "POST"
         raise ConfigurationError if key && (!operation.idempotent_key? || !/\A[!-~]{1,255}\z/.match?(key))
 
         headers["Idempotency-Key"] = key || SecureRandom.uuid if operation.idempotent_key?
@@ -74,15 +74,24 @@ module UCP
         raise AuthenticationError if [401, 403].include?(status)
         raise ProtocolError.new(status, "unexpected_status", request_id) unless schema || status >= 400
 
-        data = JSON.parse(response.body, allow_comments: false, allow_duplicate_key: false)
-        raise ProtocolError.new(status, "invalid_response", request_id) unless data.is_a?(Hash)
-
+        data = parse(response, request_id)
         raise_failure(data, status, request_id) if !schema || data.dig("ucp", "status") == "error"
         Validation.validate!(data, schema: schema)
         Specification.check!(data.dig("ucp", "version"))
         Models.const_get(schema, false).from_h(data)
       rescue TypeError, JSON::ParserError
         raise ProtocolError.new(status, "invalid_response", request_id)
+      end
+
+      def parse(response, request_id)
+        status = response.status
+        media_type = response.headers["content-type"].to_s.partition(";").first.strip.downcase
+        raise ProtocolError.new(status, "invalid_content_type", request_id) unless media_type == "application/json"
+
+        data = JSON.parse(response.body, allow_comments: false, allow_duplicate_key: false)
+        raise ProtocolError.new(status, "invalid_response", request_id) unless data.is_a?(Hash)
+
+        data
       end
 
       def raise_failure(data, status, request_id)
