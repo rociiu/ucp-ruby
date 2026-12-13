@@ -60,3 +60,7 @@ module UCP
 
   autoload :HTTP, "ucp/http"
 end
+
+module UCP
+  autoload :Discovery, "ucp/discovery"
+end
