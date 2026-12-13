@@ -21,9 +21,9 @@ Both installed reference trees at the SDK tags have byte-identical OpenAPI files
 
 Portage's core gem also uses json_schemer and depends on Rack and MCP. Its session API and our component projection serve different integration needs. The Ruby baseline includes 3.2 for compatibility despite [upstream EOL](https://www.ruby-lang.org/en/downloads/branches/). The supported spec is a single release. A gem version uses YYYYMMDD.major.patch with an optional RubyGems prerelease suffix. Draft specs have no supported channel here.
 
-## Future networking boundary
+## Runtime verification
 
-The [tagged signature specification](https://github.com/Universal-Commerce-Protocol/ucp/blob/v2026-08-25/docs/specification/signatures.md) permits alternative request authentication including OAuth. Signed webhooks are mandatory. A future receiver needs RFC 9421 verification, Structured Fields parsing, RFC 9530 digests over raw bytes, ES256 verification, profile-bound JWK selection, rotation and time checks. Signature-Agent discovery, directory or JWKS lookup and key thumbprints require identity binding. Idempotency provides business replay protection. Discovery via /.well-known/ucp and subsequent requests require verified HTTPS, connection-bound address checks, bounded responses, redirect validation and credential isolation. This library opens no such connections.
+The [pinned signature specification](https://github.com/Universal-Commerce-Protocol/ucp/blob/cfba1e743f3ef364657b9d4e414f973cadc76f9d/docs/specification/signatures.md) describes the trust boundary. See the [runtime guide](runtime.md) for the implemented subset and constraints.
 
 The contracts directory adds all exported values in the pinned JavaScript type-contracts.ts. The missingHandlers fragment replaces the ucp field of openCheckout and the createMethods array is checked element by element. Expected errors follow the TypeScript annotations. The Python cases exercise the Media union using all four known examples and the eight invalid examples in test_known_media_type_with_invalid_fields_raises_and_never_falls_back. These are offline Ruby validation and round-trip tests against adapted data. They do not execute Python or TypeScript.
 

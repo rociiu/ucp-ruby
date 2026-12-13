@@ -4,7 +4,7 @@ A specification-driven Ruby SDK for the [Universal Commerce Protocol](https://uc
 
 Independent community project maintained at [rociiu/ucp-ruby](https://github.com/rociiu/ucp-ruby). No official affiliation or endorsement.
 
-**Local prerelease · UCP 2026-08-25 · Ruby 3.2+**. Use a maintained Ruby for deployment. The gem works without Rails, infrastructure or network access. The CI matrix targets 3.2 through 3.4 and 4.0.
+**Local prerelease · UCP 2026-08-25 · Ruby 3.2+**. Use a maintained Ruby for deployment. Models and validation work offline. The optional REST client uses Ruby’s HTTP and OpenSSL libraries. The CI matrix targets 3.2 through 3.4 and 4.0.
 
 ## Install
 
@@ -44,8 +44,14 @@ The second example is deliberately incomplete. Construction preserves input. Val
 
 ## Coverage
 
-The [inventory](schemas/manifest.json) covers 270 components including Ask, cart, catalog, checkout, fulfillment, discounts, orders, locations, profiles and payment structures. It indexes REST operations and an order webhook. This release has no client, discovery, negotiation, signatures, webhook receiver, merchant or transport implementations. Do not process payment data or trust a profile based on schema validation. Limit input sizes and avoid logging payloads.
+The [inventory](schemas/manifest.json) covers 270 components including Ask, cart, catalog, checkout, fulfillment, discounts, orders, locations, profiles and payment structures. The prerelease includes profile discovery, negotiation, 16 REST operations, OAuth bearer hooks, a restricted ES256 signature implementation and signed order webhook verification.
 
+## Run a local checkout
+
+Install WEBrick alongside the development bundle, then run `tools/merchant_checks`. It starts a loopback merchant and exercises search, cart conversion, simulated completion and order retrieval. No real payment is processed.
+
+* [Runtime guide](docs/runtime.md) covers client setup, authentication, extension limits and the demo merchant.
+* [Integration decisions](docs/integrations.md) evaluates optional transports and commerce adapters.
 * [Models and validation](docs/core.md) explains nested data, extensions, unions, RBS and errors.
 * [Research and compatibility](docs/research.md) compares the [tagged spec](https://github.com/Universal-Commerce-Protocol/ucp/tree/v2026-08-25) and official releases.
 * [Generation](docs/generation.md) describes the lock, compiler and upgrades.
