@@ -81,3 +81,7 @@ end
 module UCP
   autoload :Client, "ucp/client"
 end
+
+module UCP
+  autoload :Bearer, "ucp/bearer"
+end
