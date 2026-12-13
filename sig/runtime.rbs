@@ -1,0 +1,137 @@
+module UCP
+  type headers = Hash[String, String]
+  type registry = Hash[String, untyped]
+
+  class ConfigurationError < Error
+  end
+  class DiscoveryError < Error
+  end
+  class UnsupportedCapabilityError < Error
+  end
+  class TransportError < Error
+  end
+  class AuthenticationError < Error
+  end
+  class SignatureError < AuthenticationError
+  end
+  class ProtocolError < Error
+    attr_reader status: Integer
+    attr_reader code: String
+    attr_reader request_id: String?
+    def initialize: (Integer, String, ?String?) -> void
+  end
+
+  interface _HTTP
+    def call: (method: String, url: String, ?headers: headers, ?body: String?) -> HTTP::Response
+  end
+
+  class HTTP
+    class Response < Data
+      def self.new: (Integer, headers, String) -> instance
+      attr_reader status: Integer
+      attr_reader headers: headers
+      attr_reader body: String
+    end
+    def initialize: (?timeout: Numeric, ?max_bytes: Integer, ?local: bool, ?resolver: ^(String) -> Array[String]) -> void
+    def call: (method: String, url: String, ?headers: headers, ?body: String?) -> Response
+  end
+
+  class Discovery
+    class Cache
+      def initialize: (?limit: Integer) -> void
+    end
+    def initialize: (?http: _HTTP, ?cache: untyped, ?ttl: Numeric, ?clock: ^() -> Numeric) -> void
+    def fetch: (String, ?refresh: bool) -> Models::ProfileBusinessSchema
+    def platform: (String) -> Models::ProfilePlatformSchema
+  end
+
+  module Negotiation
+    class Result < Data
+      attr_reader capabilities: registry
+      attr_reader services: registry
+      attr_reader payment_handlers: registry
+      def extensions: () -> registry
+    end
+    def self.resolve: (platform: untyped, business: untyped, ?requirements: Hash[untyped, untyped]) -> Result
+  end
+
+  module Extensions
+    class Registry
+      def register: (name: String, schema: Hash[untyped, untyped]) -> self
+      def requirements: () -> registry
+      def validate!: (untyped, capabilities: registry, ?root: String?) -> untyped
+    end
+  end
+
+  class Operation
+    attr_reader name: String
+    attr_reader method: String
+    attr_reader service: String
+    attr_reader capability: String
+    attr_reader path: String
+    def initialize: (Symbol | String) -> void
+    def url: (String, String?) -> String
+    def idempotent_key?: () -> bool
+    def request_schema: () -> String?
+    def response_schema: (Integer) -> String?
+  end
+
+  module Transports
+    class REST
+      def initialize: (profile_url: String, ?http: _HTTP, ?retries: Integer, ?auth: untyped, ?signatures: Hash[Symbol, untyped]) -> void
+      def call: (Operation, endpoint: String, ?id: String?, ?payload: untyped, ?idempotency_key: String?) -> Model
+    end
+  end
+
+  class Client
+    class Sessions[T]
+      def initialize: (Client, String) -> void
+      def create: (untyped, ?idempotency_key: String?) -> T
+      def get: (String) -> T
+      def update: (String, untyped, ?idempotency_key: String?) -> T
+      def cancel: (String, ?idempotency_key: String?) -> T
+    end
+    class Checkout < Sessions[Models::Checkout]
+      def complete: (String, untyped, ?idempotency_key: String?) -> Models::Checkout
+    end
+    attr_reader checkout: Checkout
+    attr_reader cart: Sessions[Models::Cart]
+    def initialize: (business_url: String, platform_profile_url: String, ?platform: untyped, ?http: _HTTP, ?retries: Integer, ?extensions: Extensions::Registry, ?discovery: Discovery, ?auth: untyped, ?signatures: Hash[Symbol, untyped], ?logger: untyped) -> void
+    def discover: () -> Models::ProfileBusinessSchema
+    def negotiate: () -> Negotiation::Result
+    def capabilities: () -> registry
+    def call: (String | Symbol, ?id: String?, ?payload: untyped, ?idempotency_key: String?) -> Model
+  end
+
+  class Bearer
+    def initialize: (origin: String) { () -> String } -> void
+    def call: (String) -> headers
+  end
+
+  module Signatures
+    def self.digest: (String) -> String
+    class KeySet
+      def initialize: (profile_url: String, ?jwks_url: String?, ?http: _HTTP, ?clock: ^() -> Numeric) -> void
+      def call: (String) -> Array[registry]
+    end
+    class Signer
+      def initialize: (key: untyped, kid: String, ?clock: ^() -> Integer, ?lifetime: Integer) -> void
+      def sign: (headers: headers, body: String?, method: String, url: String) -> headers
+              | (headers: headers, body: String?, status: Integer) -> headers
+    end
+    class Verifier
+      def initialize: (profile_url: String, keys: untyped, ?clock: ^() -> Integer) -> void
+      def verify!: (method: String, url: String, headers: headers, body: String?) -> true
+      def verify_response!: (HTTP::Response) -> true
+    end
+  end
+
+  class Webhooks
+    class ReplayStore
+      def initialize: (?limit: Integer) -> void
+      def claim!: (String, Integer) -> untyped
+    end
+    def initialize: (url: String, verifier: Signatures::Verifier, ?store: untyped, ?clock: ^() -> Integer) -> void
+    def receive: (headers: headers, body: String) -> Models::Order
+  end
+end

@@ -18,3 +18,9 @@ else
 fi
 ruby "$root/examples/checkout.rb"
 ruby -rucp -e 'abort unless UCP::Specification.manifest["schemas"].include?("Checkout") && File.exist?(File.join(UCP::Specification::ROOT,"sig/models.rbs"))'
+ruby -rucp -e '
+  abort unless UCP::Operation.new(:ask_business).request_schema == "AskRequest"
+  abort unless File.exist?(File.join(UCP::Specification::ROOT, "sig/runtime.rbs"))
+  UCP::Client.new(business_url: "https://merchant.example", platform_profile_url: "https://agent.example/profile")
+  UCP::Signatures::ES256.sign(OpenSSL::PKey::EC.generate("prime256v1"), "test")
+'
