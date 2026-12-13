@@ -8,6 +8,16 @@ RSpec.describe UCP::Extensions do
     end
   end
 
+  it "selects an allOf overlay by its root capability" do
+    registry = described_class::Registry.new
+    root = "dev.ucp.shopping.checkout"
+    registry.register(name: "com.example.club", schema: { "$defs" => { root => { allOf: [{ required: ["club"] }] } } })
+    active = { "com.example.club" => {} }
+    registry.validate!({ club: 1 }, capabilities: active, root: root)
+    expect { registry.validate!({}, capabilities: active, root: root) }.to raise_error(UCP::ValidationError)
+    expect { registry.validate!({}, capabilities: active, root: "other") }.to raise_error(UCP::UnsupportedCapabilityError)
+  end
+
   it "applies negotiated overlays without executing or loading schema references" do
     registry = described_class::Registry.new
     name = "com.example.reward"

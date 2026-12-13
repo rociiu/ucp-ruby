@@ -29,6 +29,9 @@ RSpec.describe UCP::Client do
     threads = Array.new(4) { Thread.new { client.checkout.get("chk_123").id } }
     expect(threads.map(&:value)).to eq(["chk_123"] * 4)
     expect { client.cart.get("absent") }.to raise_error(UCP::UnsupportedCapabilityError)
+    expect { client.checkout.create({ cart_id: "cart1", line_items: [] }) }.to raise_error(UCP::UnsupportedCapabilityError)
+    checkout["ucp"]["capabilities"] = { "dev.ucp.shopping.checkout" => [{ "version" => "2026-01-01" }] }
+    expect { client.checkout.get("chk_123") }.to raise_error(UCP::UnsupportedCapabilityError)
     expect(client.inspect).not_to include(url)
   end
 

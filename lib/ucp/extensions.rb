@@ -17,6 +17,19 @@ module UCP
       raise UnsupportedCapabilityError
     end
 
+    FIELDS = { "cart_id" => "dev.ucp.shopping.cart", "discounts" => "dev.ucp.shopping.discount",
+               "fulfillment" => "dev.ucp.shopping.fulfillment", "ap2" => "dev.ucp.common.payment.ap2_mandate",
+               "loyalty" => "dev.ucp.common.loyalty" }.freeze
+
+    def self.check_fields!(payload, entries)
+      return unless payload.is_a?(Hash)
+
+      FIELDS.each do |field, name|
+        next unless payload.key?(field)
+        raise UnsupportedCapabilityError unless entries.dig(name, "version") == SPEC_VERSION
+      end
+    end
+
     class Registry
       def initialize
         @schemas = {}
@@ -29,8 +42,11 @@ module UCP
         raise ConfigurationError unless document.is_a?(Hash)
 
         check_refs(document)
-        validator = JSONSchemer.schema(document, ref_resolver: ->(_) { raise ConfigurationError },
-                                                 regexp_resolver: "ecma")
+        roots = document.fetch("$defs", {}).select { |key, _| key.include?(".") }
+        roots = { nil => document } if roots.empty?
+        validator = roots.transform_values do |overlay|
+          JSONSchemer.schema(overlay, ref_resolver: ->(_) { raise ConfigurationError }, regexp_resolver: "ecma")
+        end
         @lock.synchronize { @schemas[name] = [document.fetch("requires", {}), validator] }
         self
       end
@@ -39,14 +55,17 @@ module UCP
         @lock.synchronize { Wire.copy(@schemas.transform_values(&:first)) }
       end
 
-      def validate!(payload, capabilities:)
+      def validate!(payload, capabilities:, root: nil)
         data = Wire.copy(payload)
         return unless data.is_a?(Hash)
 
-        @lock.synchronize { @schemas.dup }.each do |name, (_, validator)|
+        @lock.synchronize { @schemas.dup }.each do |name, (_, validators)|
           next unless data.key?(name) || capabilities.key?(name)
 
           raise UnsupportedCapabilityError unless capabilities.key?(name)
+
+          validator = validators[root] || validators[nil]
+          raise UnsupportedCapabilityError unless validator
           next if validator.valid?(data)
 
           failure = Validation::Failure.new("", "", "extension", "Extension validation failed")

@@ -69,20 +69,38 @@ module UCP
       result = negotiate
       raise UnsupportedCapabilityError unless result.capabilities.dig(operation.capability, "version") == SPEC_VERSION
 
-      services = result.services.fetch(operation.service, [])
-      service = services.find { |entry| entry["transport"] == "rest" && entry["version"] == SPEC_VERSION }
-      raise UnsupportedCapabilityError unless service
-
       active = scoped(result.capabilities, operation.capability)
       data = Wire.copy(payload)
-      @extensions.validate!(data, capabilities: active)
-      response = @transport.call(operation, endpoint: service.fetch("endpoint"), id: id, payload: data,
+      Extensions.check_fields!(data, result.capabilities)
+      @extensions.validate!(data, capabilities: active, root: operation.capability)
+      response = @transport.call(operation, endpoint: endpoint(result, operation), id: id, payload: data,
                                             idempotency_key: idempotency_key)
-      @extensions.validate!(response, capabilities: active)
+      active = confirmed(active, response, operation.capability)
+      @extensions.validate!(response, capabilities: active, root: operation.capability)
       response
     end
 
     private
+
+    def endpoint(result, operation)
+      services = result.services.fetch(operation.service, [])
+      service = services.find { |entry| entry["transport"] == "rest" && entry["version"] == SPEC_VERSION }
+      raise UnsupportedCapabilityError unless service
+
+      service.fetch("endpoint")
+    end
+
+    def confirmed(active, response, root)
+      advertised = response.to_h.dig("ucp", "capabilities")
+      return active unless advertised
+
+      selected = active.select do |name, entry|
+        advertised.fetch(name, []).any? { |cap| cap["version"] == entry["version"] }
+      end
+      raise UnsupportedCapabilityError unless selected.key?(root)
+
+      scoped(selected, root)
+    end
 
     def scoped(entries, root)
       selected = entries.slice(root)
