@@ -9,10 +9,10 @@
   "mode": "generate-openapi",
   "schema_dir": "source/schemas",
   "vertical": "shopping",
-  "generator": 1,
+  "generator": 2,
   "sha256": {
-    "lib/ucp/models.rb": "c80e5eaf8b0eb0310f30fdafac6c155d2194d4ca81c56898cbfea850ed0c88e0",
-    "sig/models.rbs": "c22e22d70bafaaf5c88f1b6934c223fc49ecb3d367a8dd78e169434bac0d9fa1",
+    "lib/ucp/models.rb": "6ac9cd6440627d4357b8c33b9a10ed042156f52baf3101af6721ccd978302643",
+    "sig/models.rbs": "e1f74b4563b5b6d3d44dd24efafd85c3a662415be7994dcee413d684223159c6",
     "schemas/manifest.json": "9354b5d6ee08081c601e66c7e6e42cda225567b1e786b407965e5209dfaefe89",
     "schemas/openapi.json": "0390d91b31ea7946b5a0ce1ddbdbc54c7716f05df7327220da6a9c8dceb586ed"
   },

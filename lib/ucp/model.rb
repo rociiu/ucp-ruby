@@ -59,6 +59,10 @@ module UCP
   end
 
   class Model < Value
+    def self.resolve(data)
+      from_h(data)
+    end
+
     def self.from_h(data)
       new(data)
     end
@@ -91,7 +95,7 @@ module UCP
       raw = @value[key]
       return Wire.copy(raw) unless target
 
-      convert = ->(item) { item.is_a?(Hash) ? target.from_h(item) : Wire.copy(item) }
+      convert = ->(item) { item.is_a?(Hash) ? target.resolve(item) : Wire.copy(item) }
       array && raw.is_a?(Array) ? raw.map(&convert) : convert.call(raw)
     end
   end

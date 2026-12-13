@@ -11,7 +11,7 @@
 
 ## Decisions
 
-Resolve conflicts in order of tagged normative text, schemas, applicable conformance tests, official SDKs, community code. OpenAPI Generator's Ruby client templates couple models to HTTP and Quicktype's Ruby data classes cannot enforce conditional JSON Schema. A small projection can leave compositions intact and share the original document with json_schemer. Its OpenAPI 3.1 dialect includes 2020-12 keywords such as dependentRequired. The older draft support of json-schema is insufficient. Test actual constraints and retain opaque union values. Prefer Net::HTTP for future pinned connections over introducing Faraday and adapter-specific DNS behavior.
+Resolve conflicts in order of tagged normative text, schemas, applicable conformance tests, official SDKs, community code. OpenAPI Generator's Ruby client templates couple models to HTTP and Quicktype's Ruby data classes cannot enforce conditional JSON Schema. A small projection can leave compositions intact and share the original document with json_schemer. Its OpenAPI 3.1 dialect includes 2020-12 keywords such as dependentRequired. The older draft support of json-schema is insufficient. Test actual constraints and retain opaque values for ambiguous unions. Prefer Net::HTTP for future pinned connections over introducing Faraday and adapter-specific DNS behavior.
 
 ## Compatibility boundary
 

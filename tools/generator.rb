@@ -2,8 +2,11 @@
 
 require "json"
 require_relative "../lib/ucp/model"
+require_relative "union_generation"
 
 class Generator
+  include UnionGeneration
+
   RESERVED = (%w[alias and begin break case class def defined do else elsif end ensure false for if in module
                  next nil not or redo rescue retry return self super then true undef unless until when while yield] +
               UCP::Model.instance_methods.map(&:to_s) + UCP::Model.private_instance_methods.map(&:to_s)).freeze
@@ -12,6 +15,7 @@ class Generator
     @document = document
     @version = version
     @schemas = document.fetch("components").fetch("schemas")
+    @unions = @schemas.transform_values { |schema| variants(schema) }.compact
   end
 
   def files
@@ -41,6 +45,7 @@ class Generator
     raise "Unexpected properties" unless object || fields.empty?
 
     readers(name, fields, ruby, types) if object
+    union(name, ruby, types) if @unions.key?(name)
     ruby << "    end\n"
     types << "    end\n"
   end
@@ -81,9 +86,9 @@ class Generator
     if item["$ref"]
       name = item["$ref"].delete_prefix("#/components/schemas/")
       item = @schemas.fetch(name)
-      target = name if item["type"] == "object"
+      target = name if item["type"] == "object" || @unions.key?(name)
     end
-    type = target || primitive(item)
+    type = @unions.key?(target) ? union_type(target) : target || primitive(item)
     [array ? "::Array[#{type}]" : type, target, array]
   end
 

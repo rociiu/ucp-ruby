@@ -1168,7 +1168,7 @@ module UCP
         read("list_price_range", PriceRange, false)
       end
       def media
-        read("media", nil, true)
+        read("media", Media, true)
       end
       def metadata
         read("metadata", nil, false)
@@ -1370,7 +1370,7 @@ module UCP
         read("available_methods", FulfillmentAvailableMethod, true)
       end
       def field_methods
-        read("methods", nil, true)
+        read("methods", FulfillmentMethod, true)
       end
       FIELDS = {"available_methods" => "available_methods", "field_methods" => "methods"}.freeze
     end
@@ -1415,12 +1415,23 @@ module UCP
     # #/components/schemas/FulfillmentCreateRequest
     class FulfillmentCreateRequest < UCP::Model
       def field_methods
-        read("methods", nil, true)
+        read("methods", FulfillmentMethodCreateRequest, true)
       end
       FIELDS = {"field_methods" => "methods"}.freeze
     end
     # #/components/schemas/FulfillmentDestination
     class FulfillmentDestination < UCP::Value
+      def self.resolve(data)
+        case data.fetch('type') { data[:type] }
+        when "business_location" then LocationDestination.from_h(data)
+        when "shipping_address" then ShippingDestination.from_h(data)
+        when ::String then FulfillmentDestinationBase.from_h(data)
+        else new(data)
+        end
+      end
+      def variant
+        @value.is_a?(::Hash) ? self.class.resolve(@value) : self
+      end
     end
     # #/components/schemas/FulfillmentDestinationBase
     class FulfillmentDestinationBase < UCP::Model
@@ -1466,7 +1477,7 @@ module UCP
         read("list_price_range", PriceRange, false)
       end
       def media
-        read("media", nil, true)
+        read("media", Media, true)
       end
       def metadata
         read("metadata", nil, false)
@@ -1576,7 +1587,7 @@ module UCP
         read("list_price_range", PriceRange, false)
       end
       def media
-        read("media", nil, true)
+        read("media", Media, true)
       end
       def metadata
         read("metadata", nil, false)
@@ -1634,7 +1645,7 @@ module UCP
         read("list_price", Price, false)
       end
       def media
-        read("media", nil, true)
+        read("media", Media, true)
       end
       def metadata
         read("metadata", nil, false)
@@ -1673,11 +1684,22 @@ module UCP
     end
     # #/components/schemas/FulfillmentMethod
     class FulfillmentMethod < UCP::Value
+      def self.resolve(data)
+        case data.fetch('type') { data[:type] }
+        when "pickup" then PickupMethod.from_h(data)
+        when "shipping" then ShippingMethod.from_h(data)
+        when ::String then FulfillmentMethodBase.from_h(data)
+        else new(data)
+        end
+      end
+      def variant
+        @value.is_a?(::Hash) ? self.class.resolve(@value) : self
+      end
     end
     # #/components/schemas/FulfillmentMethodBase
     class FulfillmentMethodBase < UCP::Model
       def destinations
-        read("destinations", nil, true)
+        read("destinations", FulfillmentDestination, true)
       end
       def groups
         read("groups", FulfillmentGroup, true)
@@ -1698,6 +1720,17 @@ module UCP
     end
     # #/components/schemas/FulfillmentMethodCreateRequest
     class FulfillmentMethodCreateRequest < UCP::Value
+      def self.resolve(data)
+        case data.fetch('type') { data[:type] }
+        when "pickup" then PickupMethodCreateRequest.from_h(data)
+        when "shipping" then ShippingMethodCreateRequest.from_h(data)
+        when ::String then FulfillmentMethodCreateRequestBase.from_h(data)
+        else new(data)
+        end
+      end
+      def variant
+        @value.is_a?(::Hash) ? self.class.resolve(@value) : self
+      end
     end
     # #/components/schemas/FulfillmentMethodCreateRequestBase
     class FulfillmentMethodCreateRequestBase < UCP::Model
@@ -1714,6 +1747,17 @@ module UCP
     end
     # #/components/schemas/FulfillmentMethodUpdateRequest
     class FulfillmentMethodUpdateRequest < UCP::Value
+      def self.resolve(data)
+        case data.fetch('type') { data[:type] }
+        when "pickup" then PickupMethodUpdateRequest.from_h(data)
+        when "shipping" then ShippingMethodUpdateRequest.from_h(data)
+        when ::String then FulfillmentMethodUpdateRequestBase.from_h(data)
+        else new(data)
+        end
+      end
+      def variant
+        @value.is_a?(::Hash) ? self.class.resolve(@value) : self
+      end
     end
     # #/components/schemas/FulfillmentMethodUpdateRequestBase
     class FulfillmentMethodUpdateRequestBase < UCP::Model
@@ -1812,7 +1856,7 @@ module UCP
         read("list_price_range", PriceRange, false)
       end
       def media
-        read("media", nil, true)
+        read("media", Media, true)
       end
       def metadata
         read("metadata", nil, false)
@@ -1859,7 +1903,7 @@ module UCP
     # #/components/schemas/FulfillmentUpdateRequest
     class FulfillmentUpdateRequest < UCP::Model
       def field_methods
-        read("methods", nil, true)
+        read("methods", FulfillmentMethodUpdateRequest, true)
       end
       FIELDS = {"field_methods" => "methods"}.freeze
     end
@@ -1890,7 +1934,7 @@ module UCP
         read("list_price", Price, false)
       end
       def media
-        read("media", nil, true)
+        read("media", Media, true)
       end
       def metadata
         read("metadata", nil, false)
@@ -2443,7 +2487,7 @@ module UCP
         read("list_price", Price, false)
       end
       def media
-        read("media", nil, true)
+        read("media", Media, true)
       end
       def metadata
         read("metadata", nil, false)
@@ -2560,6 +2604,19 @@ module UCP
     end
     # #/components/schemas/Media
     class Media < UCP::Value
+      def self.resolve(data)
+        case data.fetch('type') { data[:type] }
+        when "external_video" then MediaExternalVideo.from_h(data)
+        when "image" then MediaImage.from_h(data)
+        when "model_3d" then MediaModel3d.from_h(data)
+        when "video" then MediaVideo.from_h(data)
+        when ::String then MediaBase.from_h(data)
+        else new(data)
+        end
+      end
+      def variant
+        @value.is_a?(::Hash) ? self.class.resolve(@value) : self
+      end
     end
     # #/components/schemas/MediaBase
     class MediaBase < UCP::Model
@@ -2787,6 +2844,17 @@ module UCP
     # #/components/schemas/Message
     class Message < UCP::Model
       FIELDS = {}.freeze
+      def self.resolve(data)
+        case data.fetch('type') { data[:type] }
+        when "error" then MessageError.from_h(data)
+        when "warning" then MessageWarning.from_h(data)
+        when "info" then MessageInfo.from_h(data)
+        else new(data)
+        end
+      end
+      def variant
+        @value.is_a?(::Hash) ? self.class.resolve(@value) : self
+      end
     end
     # #/components/schemas/MessageError
     class MessageError < UCP::Model
@@ -3533,7 +3601,7 @@ module UCP
         read("list_price_range", PriceRange, false)
       end
       def media
-        read("media", nil, true)
+        read("media", Media, true)
       end
       def metadata
         read("metadata", nil, false)
@@ -3613,6 +3681,16 @@ module UCP
     end
     # #/components/schemas/Provider
     class Provider < UCP::Value
+      def self.resolve(data)
+        case data.fetch('type') { data[:type] }
+        when "oauth2" then Oauth2Provider.from_h(data)
+        when ::String then ProviderBase.from_h(data)
+        else new(data)
+        end
+      end
+      def variant
+        @value.is_a?(::Hash) ? self.class.resolve(@value) : self
+      end
     end
     # #/components/schemas/ProviderBase
     class ProviderBase < UCP::Model
@@ -4337,7 +4415,7 @@ module UCP
         read("list_price", Price, false)
       end
       def media
-        read("media", nil, true)
+        read("media", Media, true)
       end
       def metadata
         read("metadata", nil, false)

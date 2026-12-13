@@ -23,6 +23,7 @@ module UCP
     def to_json: (*untyped) -> String
   end
   class Model < Value
+    def self.resolve: (Hash[String, untyped]) -> UCP::Model
     def self.from_h: (Hash[untyped, untyped]) -> instance
     def initialize: (?Hash[untyped, untyped], **untyped) -> void
     def to_h: () -> Hash[String, untyped]
