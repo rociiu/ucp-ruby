@@ -37,9 +37,7 @@ module UCP
       true
     end
   end
-end
 
-module UCP
   class ConfigurationError < Error; end
   class DiscoveryError < Error; end
   class UnsupportedCapabilityError < Error; end
@@ -59,37 +57,13 @@ module UCP
   end
 
   autoload :HTTP, "ucp/http"
-end
-
-module UCP
   autoload :Discovery, "ucp/discovery"
-end
-
-module UCP
   autoload :Negotiation, "ucp/negotiation"
-end
-
-module UCP
   autoload :Operation, "ucp/operation"
   autoload :Transports, "ucp/transports"
-end
-
-module UCP
   autoload :Extensions, "ucp/extensions"
-end
-
-module UCP
   autoload :Client, "ucp/client"
-end
-
-module UCP
   autoload :Bearer, "ucp/bearer"
-end
-
-module UCP
   autoload :Signatures, "ucp/signatures"
-end
-
-module UCP
   autoload :Webhooks, "ucp/webhooks"
 end

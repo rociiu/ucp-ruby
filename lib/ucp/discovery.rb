@@ -20,7 +20,7 @@ module UCP
       def []=(key, entry)
         @mutex.synchronize do
           @entries.delete(key)
-          @entries.shift if @entries.size >= @limit
+          @entries.shift if entry && @entries.size >= @limit
           @entries[key] = entry if entry
         end
       end
@@ -70,18 +70,20 @@ module UCP
 
       response = @http.call(method: "GET", url: url, headers: entry&.validators || {})
       profile = response.status == 304 && entry ? entry.profile : parse(response, TYPES.fetch(role))
-      store(key, response.headers, profile, entry)
+      store(key, response.headers, profile, response.status == 304 ? entry : nil)
       profile
     rescue JSON::ParserError, ValidationError, TypeError, TransportError
       raise DiscoveryError, "Unable to retrieve a valid UCP profile"
     end
 
     def store(key, headers, profile, entry)
-      validators = (headers.empty? ? entry&.validators || {} : {}).dup
+      validators = (entry&.validators || {}).dup
       validators["If-None-Match"] = headers["etag"] if headers["etag"]
       validators["If-Modified-Since"] = headers["last-modified"] if headers["last-modified"]
       control = headers["cache-control"].to_s.downcase
-      ttl = control.include?("no-cache") ? 0 : @ttl
+      max_age = control[/\bmax-age=(\d+)/, 1]
+      ttl = max_age ? [@ttl, max_age.to_i - headers["age"].to_i].min : @ttl
+      ttl = 0 if control.include?("no-cache")
       @cache[key] = Entry.new(profile, @clock.call + ttl, validators.freeze) unless control.include?("no-store")
       @cache[key] = nil if control.include?("no-store")
     end

@@ -37,6 +37,18 @@ RSpec.describe UCP::Discovery do
     expect { discovery.platform(origin) }.to raise_error(UCP::UnsupportedVersionError)
   end
 
+  it "respects a shorter origin lifetime and retains validators on a 304" do
+    now = 0
+    client = described_class.new(http: http, clock: -> { now })
+    headers = { "etag" => "x", "cache-control" => "public, max-age=10", "age" => "5" }
+    expect(http).to receive(:call).with(hash_including(headers: {})).once.and_return(profile({}, headers))
+    expect(http).to receive(:call).with(hash_including(headers: { "If-None-Match" => "x" })).twice
+                                  .and_return(UCP::HTTP::Response.new(304, { "cache-control" => "no-cache" }, ""))
+    client.fetch(origin)
+    now += 5
+    2.times { client.fetch(origin) }
+  end
+
   it "bounds retained profiles" do
     cache = described_class::Cache.new(limit: 1)
     cache["a"] = 1
