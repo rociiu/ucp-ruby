@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PORT=${PORT:-9292}
+export SERVER_URL="http://127.0.0.1:$PORT"
+export FLAGS_conformance_input="$PWD/examples/merchant/conformance.json"
+ruby -Ilib examples/merchant/server.rb &
+pid=$!
+trap 'kill "$pid" 2>/dev/null || true; wait "$pid" || true' EXIT
+for _ in {1..50}; do
+  kill -0 "$pid"
+  if curl --noproxy '*' -fs "$SERVER_URL/.well-known/ucp" >/dev/null; then break; fi
+  sleep 0.1
+done
+kill -0 "$pid"
+bundle exec ruby examples/merchant/client.rb
+if [[ $# -eq 0 ]]; then exit 0; fi
+suite=$(cd "$1" && pwd)
+export PYTHONPATH="$suite:${PYTHONPATH:-}"
+python3 -m pytest -q -rs "$suite/core/binding_test.py" \
+  "$suite/core/protocol_test.py::ProtocolTest::test_discovery" \
+  "$suite/shopping/checkout/"{protocol,idempotency,lifecycle,totals,credential_response}_test.py \
+  "$suite/shopping/cart/cart_test.py" "$suite/shopping/catalog/catalog_test.py"
