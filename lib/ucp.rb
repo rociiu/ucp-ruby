@@ -73,3 +73,7 @@ module UCP
   autoload :Operation, "ucp/operation"
   autoload :Transports, "ucp/transports"
 end
+
+module UCP
+  autoload :Extensions, "ucp/extensions"
+end
