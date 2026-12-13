@@ -64,3 +64,7 @@ end
 module UCP
   autoload :Discovery, "ucp/discovery"
 end
+
+module UCP
+  autoload :Negotiation, "ucp/negotiation"
+end
