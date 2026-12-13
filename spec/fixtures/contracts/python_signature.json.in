@@ -1,0 +1,22 @@
+{
+  "jwk": {
+    "kid": "test",
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "jigVlDM7yeqhlcl5dKGvqtzuwttgMfpzsw1B-p2tP2o",
+    "y": "UmzJYtOVGM1qj5KW14iapqPGXjLOX2lxKXrr2ISMO3Q",
+    "use": "sig",
+    "alg": "ES256"
+  },
+  "headers": {
+    "UCP-Agent": "profile=\"https://agent.example/profile\"",
+    "Content-Type": "application/json",
+    "Idempotency-Key": "550e8400-e29b-41d4-a716-446655440000",
+    "Content-Digest": "sha-256=:GvfDnj4133sEOtuHn2d/nVm7Kv4mYOVWtfRxI4RkGGc=:",
+    "Signature-Input": "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\" \"idempotency-key\" \"ucp-agent\");created=1700000000;keyid=\"test\"",
+    "Signature": "sig1=:EGE0krG4FsqAPCQ3hnwUirnkXRWRvBtqKptqFulTBWK5kP7RYf2LfW0uSsGCeZzYAdMboXc1Nt3fqZRzL7V+wA==:"
+  },
+  "url": "https://shop.example/ask?q=1",
+  "body": "{\"query\":\"Sizes?\"}",
+  "method": "POST"
+}

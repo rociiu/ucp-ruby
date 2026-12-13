@@ -2,6 +2,8 @@
 
 require "openssl"
 require_relative "signatures/es256"
+require_relative "signatures/message"
+require_relative "signatures/verifier"
 
 module UCP
   module Signatures
