@@ -89,3 +89,7 @@ end
 module UCP
   autoload :Signatures, "ucp/signatures"
 end
+
+module UCP
+  autoload :Webhooks, "ucp/webhooks"
+end

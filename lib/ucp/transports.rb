@@ -26,7 +26,8 @@ module UCP
         args = { method: operation.method, url: url, headers: headers, body: body }
         args[:headers] = @signer.sign(**args) if @signer
         response = transmit(args)
-        @verifier&.verify_response!(response)
+        raise SignatureError if @verifier && !@verifier.verify_response!(response)
+
         decode(operation, response, headers["Request-Id"])
       end
 
