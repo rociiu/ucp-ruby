@@ -25,6 +25,8 @@ puts request.to_json
 
 Run `bundle exec ruby examples/checkout.rb` to try it locally. No order is submitted.
 
+Run `bundle exec ruby examples/ask.rb` to validate an Ask response and build a follow-up question with the returned conversation ID. Sanitize rich text before rendering it.
+
 ## Read wire data
 
 ```ruby
