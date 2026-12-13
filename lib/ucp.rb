@@ -38,3 +38,25 @@ module UCP
     end
   end
 end
+
+module UCP
+  class ConfigurationError < Error; end
+  class DiscoveryError < Error; end
+  class UnsupportedCapabilityError < Error; end
+  class TransportError < Error; end
+  class AuthenticationError < Error; end
+  class SignatureError < AuthenticationError; end
+
+  class ProtocolError < Error
+    attr_reader :status, :code, :request_id
+
+    def initialize(status, code, request_id = nil)
+      @status = status
+      @code = code
+      @request_id = request_id
+      super("UCP request failed (HTTP #{status})")
+    end
+  end
+
+  autoload :HTTP, "ucp/http"
+end
