@@ -68,3 +68,8 @@ end
 module UCP
   autoload :Negotiation, "ucp/negotiation"
 end
+
+module UCP
+  autoload :Operation, "ucp/operation"
+  autoload :Transports, "ucp/transports"
+end
