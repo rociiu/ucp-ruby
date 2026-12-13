@@ -1,0 +1,12 @@
+{
+  "ucp_version": "2026-08-25",
+  "test_sku": "sku_1",
+  "required_capabilities": [
+    "dev.ucp.shopping.checkout",
+    "dev.ucp.shopping.cart"
+  ],
+  "catalog": {
+    "search_query": "mug",
+    "max_lookup_ids": 25
+  }
+}
