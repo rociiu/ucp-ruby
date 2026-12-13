@@ -85,3 +85,7 @@ end
 module UCP
   autoload :Bearer, "ucp/bearer"
 end
+
+module UCP
+  autoload :Signatures, "ucp/signatures"
+end
