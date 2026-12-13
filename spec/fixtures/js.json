@@ -1,0 +1,12 @@
+{
+  "CheckoutCreateRequest": {
+    "line_items": [{"item": {"id": "sku_1"}, "quantity": 1}],
+    "com.example.ext": true
+  },
+  "Checkout": {
+    "ucp": {"version": "2026-08-25", "payment_handlers": {}},
+    "id": "chk_123", "status": "incomplete", "currency": "USD",
+    "line_items": [], "totals": [{"type": "total", "amount": 1500}], "links": [],
+    "com.example.ext": {"loyalty_tier": "gold"}
+  }
+}

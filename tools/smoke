@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$PWD
+artifact=$(ruby -r./lib/ucp/version -e 'print "pkg/ucp-ruby-#{UCP::VERSION}.gem"')
+sandbox=$(mktemp -d)
+trap 'rm -rf "$sandbox"' EXIT
+cp "$artifact" "$sandbox/"
+if [[ ${OFFLINE:-} == 1 ]]; then
+  bundle exec ruby -rfileutils -e 'ARGV.drop(1).each { |name| FileUtils.cp(Gem.loaded_specs.fetch(name).cache_file, ARGV.first) }' "$sandbox" json json_schemer bigdecimal hana regexp_parser simpleidn
+fi
+cd "$sandbox"
+unset BUNDLE_GEMFILE RUBYOPT RUBYLIB
+export GEM_HOME="$sandbox/gems" GEM_PATH="$sandbox/gems"
+if [[ ${OFFLINE:-} == 1 ]]; then
+  gem install --no-document --local ./*.gem
+else
+  gem install --no-document ./ucp-ruby-*.gem
+fi
+ruby "$root/examples/checkout.rb"
+ruby -rucp -e 'abort unless UCP::Specification.manifest["schemas"].include?("Checkout") && File.exist?(File.join(UCP::Specification::ROOT,"sig/models.rbs"))'

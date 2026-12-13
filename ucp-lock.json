@@ -1,0 +1,20 @@
+{
+  "channel": "release",
+  "version": "2026-08-25",
+  "repository": "https://github.com/Universal-Commerce-Protocol/ucp.git",
+  "tag": "v2026-08-25",
+  "ucp_sha": "87dd4b1fcff9105d68173120897237fa784c74ef",
+  "compiler": "https://github.com/Universal-Commerce-Protocol/ucp-schema.git",
+  "ucp_schema_version": "2.1.1",
+  "compiler_sha": "a95cfabe7dc3b7197ac6445a450aa5c306971e65",
+  "mode": "generate-openapi",
+  "schema_dir": "source/schemas",
+  "vertical": "shopping",
+  "generator": 1,
+  "sha256": {
+    "lib/ucp/models.rb": "b99144d83b245d7d75b649c77085dd06028e9de2958059ccefc8f2dca0581262",
+    "sig/models.rbs": "f00ad9d75a8be691e8897a59ad51cb37b0bd408aec096379a42f61bd1dc18e68",
+    "schemas/manifest.json": "71fefca91e67967aeb691edc26d12cf4ef6452e57d75a684c47e2ed07a321b14",
+    "schemas/openapi.json": "ee4c57c714e67ff7bd767bb4193cfbbe8c840b9d0d172fa1debcd9a226bf3707"
+  }
+}

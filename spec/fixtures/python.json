@@ -1,0 +1,72 @@
+{
+  "MediaImage": {
+    "type": "image",
+    "url": "https://example.com/img.webp",
+    "name": "Front view",
+    "alt_text": "Red sneaker front view",
+    "width": 1200,
+    "height": 800,
+    "preview": {
+      "url": "https://example.com/img-thumb.webp",
+      "width": 300,
+      "height": 200
+    },
+    "sources": [
+      {
+        "url": "https://example.com/img.avif",
+        "mime_type": "image/avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 800,
+        "filesize": 45000
+      }
+    ]
+  },
+  "MediaVideo": {
+    "type": "video",
+    "url": "https://example.com/clip.mp4",
+    "duration": 15000,
+    "width": 1920,
+    "height": 1080,
+    "preview": {
+      "url": "https://example.com/clip-poster.jpg",
+      "width": 640,
+      "height": 360
+    },
+    "sources": [
+      {
+        "url": "https://example.com/clip.webm",
+        "mime_type": "video/webm",
+        "format": "webm",
+        "filesize": 1024000
+      }
+    ]
+  },
+  "MediaExternalVideo": {
+    "type": "external_video",
+    "url": "https://video.example.com/watch?v=abc",
+    "name": "Product walkthrough",
+    "duration": 90000,
+    "preview": {
+      "url": "https://example.com/ext-poster.jpg"
+    }
+  },
+  "MediaModel3d": {
+    "type": "model_3d",
+    "url": "https://example.com/shoe.glb",
+    "alt_text": "3D model of sneaker",
+    "preview": {
+      "url": "https://example.com/shoe-preview.png",
+      "width": 512,
+      "height": 512
+    },
+    "sources": [
+      {
+        "url": "https://example.com/shoe.usdz",
+        "mime_type": "model/vnd.usdz+zip",
+        "format": "usdz",
+        "filesize": 2048000
+      }
+    ]
+  }
+}

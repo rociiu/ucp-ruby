@@ -1,0 +1,45 @@
+module UCP
+  VERSION: String
+  SPEC_VERSION: String
+  class Error < StandardError
+  end
+  class UnsupportedVersionError < Error
+  end
+  class UnknownSchemaError < Error
+  end
+  class ValidationError < Error
+    attr_reader errors: Array[Validation::Failure]
+    def initialize: (Array[Validation::Failure]) -> void
+  end
+  module Specification
+    def self.metadata: () -> Hash[String, untyped]
+    def self.manifest: () -> Hash[String, untyped]
+    def self.check!: (String) -> bool
+  end
+  class Value
+    def self.from_json: (String) -> instance
+    def initialize: (untyped) -> void
+    def value: () -> untyped
+    def to_json: (*untyped) -> String
+  end
+  class Model < Value
+    def self.from_h: (Hash[untyped, untyped]) -> instance
+    def initialize: (?Hash[untyped, untyped], **untyped) -> void
+    def to_h: () -> Hash[String, untyped]
+    def extra_properties: () -> Hash[String, untyped]
+  end
+  module Validation
+    class Failure < Data
+      attr_reader instance_pointer: String
+      attr_reader schema_pointer: String
+      attr_reader constraint: String
+      attr_reader message: String
+    end
+    class Result < Data
+      attr_reader errors: Array[Failure]
+      def valid?: () -> bool
+    end
+    def self.validate: (untyped, schema: String) -> Result
+    def self.validate!: (untyped, schema: String) -> Result
+  end
+end

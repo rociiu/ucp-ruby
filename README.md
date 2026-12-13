@@ -1,0 +1,56 @@
+# ucp-ruby
+
+A specification-driven Ruby SDK for the [Universal Commerce Protocol](https://ucp.dev) (UCP). Parse shopping payloads, read generated Ruby objects, and check wire data against the bundled OpenAPI schemas.
+
+Independent community project maintained at [rociiu/ucp-ruby](https://github.com/rociiu/ucp-ruby). No official affiliation or endorsement.
+
+**Local prerelease · UCP 2026-08-25 · Ruby 3.2+**. Use a maintained Ruby for deployment. The gem works without Rails, infrastructure or network access. The CI matrix targets 3.2 through 3.4 and 4.0.
+
+## Install
+
+From this checkout, run `bundle install`, then `bundle exec rake build`. Install with `gem install ./pkg/ucp-ruby-20260825.0.0.pre.1.gem` or point a Gemfile at your checkout with `gem "ucp-ruby", path: "../ucp-ruby"`. After a stable publication the registry forms will be `gem install ucp-ruby` and `gem "ucp-ruby"`.
+
+## Check a request
+
+```ruby
+require "ucp"
+
+request = UCP::Models::CheckoutCreateRequest.new(
+  line_items: [{ item: { id: "sku_1" }, quantity: 1 }]
+)
+UCP::Validation.validate!(request, schema: "CheckoutCreateRequest")
+puts request.line_items.first.item.id
+puts request.to_json
+```
+
+Run `bundle exec ruby examples/checkout.rb` to try it locally. No order is submitted.
+
+## Read wire data
+
+```ruby
+require "ucp"
+
+checkout = UCP::Models::Checkout.from_json('{"id":"c1","com.example.ext":null}')
+checkout.id                # => "c1"
+checkout.extra_properties  # => {"com.example.ext"=>nil}
+result = UCP::Validation.validate(checkout.to_h, schema: "Checkout")
+result.valid?              # => false
+result.errors.first.constraint # => "required"
+```
+
+The second example is deliberately incomplete. Construction preserves input. Validation checks structure. Check peer versions explicitly with `UCP::Specification.check!(version)`. Authentication, negotiated capability rules and business checks remain the application's responsibility.
+
+## Coverage
+
+The [inventory](schemas/manifest.json) covers 266 components including cart, catalog, checkout, fulfillment, discounts, orders, locations, profiles and payment structures. It indexes REST operations and an order webhook. This release has no client, discovery, negotiation, signatures, webhook receiver, merchant or transport implementations. Do not process payment data or trust a profile based on schema validation. Limit input sizes and avoid logging payloads.
+
+* [Models and validation](docs/core.md) explains nested data, extensions, unions, RBS and errors.
+* [Research and compatibility](docs/research.md) compares the [tagged spec](https://github.com/Universal-Commerce-Protocol/ucp/tree/v2026-08-25) and official releases.
+* [Generation](docs/generation.md) describes the lock, compiler and upgrades.
+* [Verification report](docs/report.md) records local results and limitations.
+
+## Development
+
+Run `bundle exec rake schemas:verify spec types lint build` for offline checks after dependency installation. To regenerate from source, run `bundle exec rake schemas:sync schemas:compile schemas:generate`, then verify in a fresh Rake process. Only recompilation needs Rust. See [contributing](CONTRIBUTING.md) and [security](SECURITY.md).
+
+Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for upstream attribution.

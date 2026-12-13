@@ -1,0 +1,2349 @@
+# Generated from schemas/openapi.json (UCP 2026-08-25). Do not edit.
+module UCP
+  module Models
+    # #/components/schemas/A2aMessage
+    class A2aMessage < UCP::Value
+    end
+    # #/components/schemas/A2aMessageMessage
+    class A2aMessageMessage < UCP::Model
+      def context_id: () -> (::String)?
+      def kind: () -> (::String)?
+      def message_id: () -> (::String)?
+      def parts: () -> (::Array[Part])?
+      def role: () -> ("user" | "agent")?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?context_id: (::String)?, ?kind: (::String)?, ?message_id: (::String)?, ?parts: (::Array[Part])?, ?role: ("user" | "agent")?, **untyped) -> void
+    end
+    # #/components/schemas/A2aMessageRequest
+    class A2aMessageRequest < UCP::Model
+      def id: () -> (untyped)?
+      def jsonrpc: () -> (::String)?
+      def field_method: () -> (::String)?
+      def params: () -> (::Hash[::String, untyped])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (untyped)?, ?jsonrpc: (::String)?, ?field_method: (::String)?, ?params: (::Hash[::String, untyped])?, **untyped) -> void
+    end
+    # #/components/schemas/A2aMessageResponse
+    class A2aMessageResponse < UCP::Model
+      def id: () -> (untyped)?
+      def jsonrpc: () -> (::String)?
+      def result: () -> (A2aMessageMessage)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (untyped)?, ?jsonrpc: (::String)?, ?result: (A2aMessageMessage)?, **untyped) -> void
+    end
+    # #/components/schemas/Actions
+    class Actions < UCP::Model
+      def dev_ucp_common_payment_device_data_collection: () -> (::Array[::Hash[::String, untyped]])?
+      def dev_ucp_common_payment_three_ds_challenge: () -> (::Array[::Hash[::String, untyped]])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?dev_ucp_common_payment_device_data_collection: (::Array[::Hash[::String, untyped]])?, ?dev_ucp_common_payment_three_ds_challenge: (::Array[::Hash[::String, untyped]])?, **untyped) -> void
+    end
+    # #/components/schemas/Adjustment
+    class Adjustment < UCP::Model
+      def description: () -> (::String)?
+      def id: () -> (::String)?
+      def line_items: () -> (::Array[::Hash[::String, untyped]])?
+      def occurred_at: () -> (::String)?
+      def status: () -> ("pending" | "completed" | "failed")?
+      def totals: () -> (::Array[Total])?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (::String)?, ?id: (::String)?, ?line_items: (::Array[::Hash[::String, untyped]])?, ?occurred_at: (::String)?, ?status: ("pending" | "completed" | "failed")?, ?totals: (::Array[Total])?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/AgentCard
+    class AgentCard < UCP::Model
+      def extensions: () -> (::Array[Extension])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?extensions: (::Array[Extension])?, **untyped) -> void
+    end
+    # #/components/schemas/Allocation
+    class Allocation < UCP::Model
+      def amount: () -> (::Integer)?
+      def path: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?path: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Amenity
+    class Amenity < UCP::Model
+      def description: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/AmenityType
+    class AmenityType < UCP::Value
+    end
+    # #/components/schemas/Amount
+    class Amount < UCP::Value
+    end
+    # #/components/schemas/Ap2WithCheckoutMandate
+    class Ap2WithCheckoutMandate < UCP::Model
+      def checkout_mandate: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?checkout_mandate: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Ap2WithCheckoutMandateCompleteRequest
+    class Ap2WithCheckoutMandateCompleteRequest < UCP::Model
+      def checkout_mandate: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?checkout_mandate: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Ap2WithMerchantAuthorization
+    class Ap2WithMerchantAuthorization < UCP::Model
+      def merchant_authorization: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?merchant_authorization: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/AppliedDiscount
+    class AppliedDiscount < UCP::Model
+      def allocations: () -> (::Array[Allocation])?
+      def amount: () -> (::Integer)?
+      def automatic: () -> (bool)?
+      def code: () -> (::String)?
+      def eligibility: () -> (::String)?
+      def field_method: () -> ("each" | "across")?
+      def priority: () -> (::Integer)?
+      def provisional: () -> (bool)?
+      def title: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?allocations: (::Array[Allocation])?, ?amount: (::Integer)?, ?automatic: (bool)?, ?code: (::String)?, ?eligibility: (::String)?, ?field_method: ("each" | "across")?, ?priority: (::Integer)?, ?provisional: (bool)?, ?title: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Arguments
+    class Arguments < UCP::Model
+      def meta: () -> (Meta)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?meta: (Meta)?, **untyped) -> void
+    end
+    # #/components/schemas/Attribution
+    class Attribution < UCP::Model
+    end
+    # #/components/schemas/Availability
+    class Availability < UCP::Model
+      def available: () -> (bool)?
+      def status: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?available: (bool)?, ?status: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/AvailablePaymentInstrument
+    class AvailablePaymentInstrument < UCP::Model
+      def constraints: () -> (ConstraintExpression)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?constraints: (ConstraintExpression)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Binding
+    class Binding < UCP::Model
+      def id: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/BusinessFulfillmentConfig
+    class BusinessFulfillmentConfig < UCP::Model
+      def method_combinations: () -> (::Array[::Array[untyped]])?
+      def multi_destination: () -> (::Array[::Hash[::String, untyped]])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?method_combinations: (::Array[::Array[untyped]])?, ?multi_destination: (::Array[::Hash[::String, untyped]])?, **untyped) -> void
+    end
+    # #/components/schemas/BusinessSplitPaymentsConfig
+    class BusinessSplitPaymentsConfig < UCP::Model
+      def allowed_combinations: () -> (::Array[::Array[untyped]])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?allowed_combinations: (::Array[::Array[untyped]])?, **untyped) -> void
+    end
+    # #/components/schemas/Buyer
+    class Buyer < UCP::Model
+      def consent: () -> (Consent)?
+      def email: () -> (::String)?
+      def first_name: () -> (::String)?
+      def last_name: () -> (::String)?
+      def phone_number: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?consent: (Consent)?, ?email: (::String)?, ?first_name: (::String)?, ?last_name: (::String)?, ?phone_number: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/BuyerCompleteRequest
+    class BuyerCompleteRequest < UCP::Model
+      def consent: () -> (ConsentCompleteRequest)?
+      def email: () -> (::String)?
+      def first_name: () -> (::String)?
+      def last_name: () -> (::String)?
+      def phone_number: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?consent: (ConsentCompleteRequest)?, ?email: (::String)?, ?first_name: (::String)?, ?last_name: (::String)?, ?phone_number: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/BuyerCreateRequest
+    class BuyerCreateRequest < UCP::Model
+      def consent: () -> (ConsentCreateRequest)?
+      def email: () -> (::String)?
+      def first_name: () -> (::String)?
+      def last_name: () -> (::String)?
+      def phone_number: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?consent: (ConsentCreateRequest)?, ?email: (::String)?, ?first_name: (::String)?, ?last_name: (::String)?, ?phone_number: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/BuyerUpdateRequest
+    class BuyerUpdateRequest < UCP::Model
+      def consent: () -> (ConsentUpdateRequest)?
+      def email: () -> (::String)?
+      def first_name: () -> (::String)?
+      def last_name: () -> (::String)?
+      def phone_number: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?consent: (ConsentUpdateRequest)?, ?email: (::String)?, ?first_name: (::String)?, ?last_name: (::String)?, ?phone_number: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/CapabilityBase
+    class CapabilityBase < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/CapabilityBusinessSchema
+    class CapabilityBusinessSchema < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/CapabilityPlatformSchema
+    class CapabilityPlatformSchema < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/CapabilityResponseSchema
+    class CapabilityResponseSchema < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/CardCredential
+    class CardCredential < UCP::Model
+      def card_number_type: () -> ("fpan" | "network_token" | "dpan")?
+      def cryptogram: () -> (::String)?
+      def cvc: () -> (::String)?
+      def eci_value: () -> (::String)?
+      def expiry_month: () -> (::Integer)?
+      def expiry_year: () -> (::Integer)?
+      def name: () -> (::String)?
+      def number: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?card_number_type: ("fpan" | "network_token" | "dpan")?, ?cryptogram: (::String)?, ?cvc: (::String)?, ?eci_value: (::String)?, ?expiry_month: (::Integer)?, ?expiry_year: (::Integer)?, ?name: (::String)?, ?number: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/CardPaymentInstrument
+    class CardPaymentInstrument < UCP::Model
+      def amount: () -> (::Integer)?
+      def billing_address: () -> (PostalAddress)?
+      def credential: () -> (PaymentCredential)?
+      def field_display: () -> (::Hash[::String, untyped])?
+      def handler_id: () -> (::String)?
+      def id: () -> (::String)?
+      def network: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?billing_address: (PostalAddress)?, ?credential: (PaymentCredential)?, ?field_display: (::Hash[::String, untyped])?, ?handler_id: (::String)?, ?id: (::String)?, ?network: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Cart
+    class Cart < UCP::Model
+      def actions: () -> (Actions)?
+      def attribution: () -> (Attribution)?
+      def buyer: () -> (Buyer)?
+      def context: () -> (Context)?
+      def continue_url: () -> (::String)?
+      def currency: () -> (::String)?
+      def discounts: () -> (DiscountsObject)?
+      def expires_at: () -> (::String)?
+      def id: () -> (::String)?
+      def line_items: () -> (::Array[LineItem])?
+      def links: () -> (::Array[Link])?
+      def loyalty: () -> (Loyalty)?
+      def messages: () -> (::Array[Message])?
+      def policies: () -> (::Array[Policy])?
+      def signals: () -> (Signals)?
+      def totals: () -> (::Array[untyped])?
+      def ucp: () -> (ResponseCartSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?actions: (Actions)?, ?attribution: (Attribution)?, ?buyer: (Buyer)?, ?context: (Context)?, ?continue_url: (::String)?, ?currency: (::String)?, ?discounts: (DiscountsObject)?, ?expires_at: (::String)?, ?id: (::String)?, ?line_items: (::Array[LineItem])?, ?links: (::Array[Link])?, ?loyalty: (Loyalty)?, ?messages: (::Array[Message])?, ?policies: (::Array[Policy])?, ?signals: (Signals)?, ?totals: (::Array[untyped])?, ?ucp: (ResponseCartSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/CartCreateRequest
+    class CartCreateRequest < UCP::Model
+      def attribution: () -> (Attribution)?
+      def buyer: () -> (BuyerCreateRequest)?
+      def context: () -> (Context)?
+      def discounts: () -> (DiscountsObjectCreateRequest)?
+      def line_items: () -> (::Array[LineItemCreateRequest])?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?attribution: (Attribution)?, ?buyer: (BuyerCreateRequest)?, ?context: (Context)?, ?discounts: (DiscountsObjectCreateRequest)?, ?line_items: (::Array[LineItemCreateRequest])?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/CartUpdateRequest
+    class CartUpdateRequest < UCP::Model
+      def attribution: () -> (Attribution)?
+      def buyer: () -> (BuyerUpdateRequest)?
+      def context: () -> (Context)?
+      def discounts: () -> (DiscountsObjectUpdateRequest)?
+      def line_items: () -> (::Array[LineItemUpdateRequest])?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?attribution: (Attribution)?, ?buyer: (BuyerUpdateRequest)?, ?context: (Context)?, ?discounts: (DiscountsObjectUpdateRequest)?, ?line_items: (::Array[LineItemUpdateRequest])?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/CatalogFulfillment
+    class CatalogFulfillment < UCP::Model
+      def field_methods: () -> (::Array[CatalogFulfillmentMethod])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?field_methods: (::Array[CatalogFulfillmentMethod])?, **untyped) -> void
+    end
+    # #/components/schemas/CatalogFulfillmentMethod
+    class CatalogFulfillmentMethod < UCP::Model
+      def availability: () -> (Availability)?
+      def description: () -> (Description)?
+      def location: () -> (::String)?
+      def options: () -> (::Array[FulfillmentOptionBase])?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?availability: (Availability)?, ?description: (Description)?, ?location: (::String)?, ?options: (::Array[FulfillmentOptionBase])?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/CatalogGetProductRequest
+    class CatalogGetProductRequest < UCP::Model
+      def attribution: () -> (Attribution)?
+      def context: () -> (Context)?
+      def filters: () -> (FulfillmentSearchFilters)?
+      def id: () -> (::String)?
+      def preferences: () -> (::Array[::String])?
+      def selected: () -> (::Array[SelectedOption])?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?attribution: (Attribution)?, ?context: (Context)?, ?filters: (FulfillmentSearchFilters)?, ?id: (::String)?, ?preferences: (::Array[::String])?, ?selected: (::Array[SelectedOption])?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/CatalogGetProductResponse
+    class CatalogGetProductResponse < UCP::Model
+      def actions: () -> (Actions)?
+      def loyalty: () -> (Loyalty)?
+      def messages: () -> (::Array[Message])?
+      def policies: () -> (::Array[Policy])?
+      def product: () -> (FulfillmentDetailProduct)?
+      def ucp: () -> (ResponseCatalogSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?actions: (Actions)?, ?loyalty: (Loyalty)?, ?messages: (::Array[Message])?, ?policies: (::Array[Policy])?, ?product: (FulfillmentDetailProduct)?, ?ucp: (ResponseCatalogSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/CatalogLookupRequest
+    class CatalogLookupRequest < UCP::Model
+      def attribution: () -> (Attribution)?
+      def context: () -> (Context)?
+      def filters: () -> (FulfillmentSearchFilters)?
+      def ids: () -> (::Array[::String])?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?attribution: (Attribution)?, ?context: (Context)?, ?filters: (FulfillmentSearchFilters)?, ?ids: (::Array[::String])?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/CatalogLookupResponse
+    class CatalogLookupResponse < UCP::Model
+      def actions: () -> (Actions)?
+      def loyalty: () -> (Loyalty)?
+      def messages: () -> (::Array[Message])?
+      def policies: () -> (::Array[Policy])?
+      def products: () -> (::Array[FulfillmentLookupProduct])?
+      def ucp: () -> (ResponseCatalogSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?actions: (Actions)?, ?loyalty: (Loyalty)?, ?messages: (::Array[Message])?, ?policies: (::Array[Policy])?, ?products: (::Array[FulfillmentLookupProduct])?, ?ucp: (ResponseCatalogSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/CatalogSearchRequest
+    class CatalogSearchRequest < UCP::Model
+      def attribution: () -> (Attribution)?
+      def context: () -> (Context)?
+      def filters: () -> (FulfillmentSearchFilters)?
+      def pagination: () -> (PaginationRequest)?
+      def query: () -> (::String)?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?attribution: (Attribution)?, ?context: (Context)?, ?filters: (FulfillmentSearchFilters)?, ?pagination: (PaginationRequest)?, ?query: (::String)?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/CatalogSearchResponse
+    class CatalogSearchResponse < UCP::Model
+      def actions: () -> (Actions)?
+      def loyalty: () -> (Loyalty)?
+      def messages: () -> (::Array[Message])?
+      def pagination: () -> (PaginationResponse)?
+      def policies: () -> (::Array[Policy])?
+      def products: () -> (::Array[FulfillmentProduct])?
+      def ucp: () -> (ResponseCatalogSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?actions: (Actions)?, ?loyalty: (Loyalty)?, ?messages: (::Array[Message])?, ?pagination: (PaginationResponse)?, ?policies: (::Array[Policy])?, ?products: (::Array[FulfillmentProduct])?, ?ucp: (ResponseCatalogSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/Category
+    class Category < UCP::Model
+      def taxonomy: () -> (::String)?
+      def field_value: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?taxonomy: (::String)?, ?field_value: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Checkout
+    class Checkout < UCP::Model
+      def actions: () -> (Actions)?
+      def ap2: () -> (untyped)?
+      def attribution: () -> (Attribution)?
+      def buyer: () -> (Buyer)?
+      def cart_id: () -> (::String)?
+      def context: () -> (Context)?
+      def continue_url: () -> (::String)?
+      def currency: () -> (::String)?
+      def discounts: () -> (DiscountsObject)?
+      def expires_at: () -> (::String)?
+      def fulfillment: () -> (Fulfillment)?
+      def id: () -> (::String)?
+      def line_items: () -> (::Array[LineItem])?
+      def links: () -> (::Array[Link])?
+      def loyalty: () -> (Loyalty)?
+      def messages: () -> (::Array[Message])?
+      def order: () -> (OrderConfirmation)?
+      def payment: () -> (Payment)?
+      def policies: () -> (::Array[Policy])?
+      def signals: () -> (Signals)?
+      def status: () -> ("incomplete" | "requires_escalation" | "ready_for_complete" | "complete_in_progress" | "completed" | "canceled")?
+      def totals: () -> (::Array[untyped])?
+      def ucp: () -> (ResponseCheckoutSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?actions: (Actions)?, ?ap2: (untyped)?, ?attribution: (Attribution)?, ?buyer: (Buyer)?, ?cart_id: (::String)?, ?context: (Context)?, ?continue_url: (::String)?, ?currency: (::String)?, ?discounts: (DiscountsObject)?, ?expires_at: (::String)?, ?fulfillment: (Fulfillment)?, ?id: (::String)?, ?line_items: (::Array[LineItem])?, ?links: (::Array[Link])?, ?loyalty: (Loyalty)?, ?messages: (::Array[Message])?, ?order: (OrderConfirmation)?, ?payment: (Payment)?, ?policies: (::Array[Policy])?, ?signals: (Signals)?, ?status: ("incomplete" | "requires_escalation" | "ready_for_complete" | "complete_in_progress" | "completed" | "canceled")?, ?totals: (::Array[untyped])?, ?ucp: (ResponseCheckoutSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/CheckoutCompleteRequest
+    class CheckoutCompleteRequest < UCP::Model
+      def ap2: () -> (untyped)?
+      def attribution: () -> (Attribution)?
+      def buyer: () -> (BuyerCompleteRequest)?
+      def cart_id: () -> (::String)?
+      def payment: () -> (PaymentCompleteRequest)?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?ap2: (untyped)?, ?attribution: (Attribution)?, ?buyer: (BuyerCompleteRequest)?, ?cart_id: (::String)?, ?payment: (PaymentCompleteRequest)?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/CheckoutCreateRequest
+    class CheckoutCreateRequest < UCP::Model
+      def attribution: () -> (Attribution)?
+      def buyer: () -> (BuyerCreateRequest)?
+      def cart_id: () -> (::String)?
+      def context: () -> (Context)?
+      def discounts: () -> (DiscountsObjectCreateRequest)?
+      def fulfillment: () -> (FulfillmentCreateRequest)?
+      def line_items: () -> (::Array[LineItemCreateRequest])?
+      def payment: () -> (PaymentCreateRequest)?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?attribution: (Attribution)?, ?buyer: (BuyerCreateRequest)?, ?cart_id: (::String)?, ?context: (Context)?, ?discounts: (DiscountsObjectCreateRequest)?, ?fulfillment: (FulfillmentCreateRequest)?, ?line_items: (::Array[LineItemCreateRequest])?, ?payment: (PaymentCreateRequest)?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/CheckoutMandate
+    class CheckoutMandate < UCP::Value
+    end
+    # #/components/schemas/CheckoutUpdateRequest
+    class CheckoutUpdateRequest < UCP::Model
+      def attribution: () -> (Attribution)?
+      def buyer: () -> (BuyerUpdateRequest)?
+      def context: () -> (Context)?
+      def discounts: () -> (DiscountsObjectUpdateRequest)?
+      def fulfillment: () -> (FulfillmentUpdateRequest)?
+      def line_items: () -> (::Array[LineItemUpdateRequest])?
+      def payment: () -> (PaymentUpdateRequest)?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?attribution: (Attribution)?, ?buyer: (BuyerUpdateRequest)?, ?context: (Context)?, ?discounts: (DiscountsObjectUpdateRequest)?, ?fulfillment: (FulfillmentUpdateRequest)?, ?line_items: (::Array[LineItemUpdateRequest])?, ?payment: (PaymentUpdateRequest)?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/Consent
+    class Consent < UCP::Model
+    end
+    # #/components/schemas/ConsentCompleteRequest
+    class ConsentCompleteRequest < UCP::Model
+    end
+    # #/components/schemas/ConsentCreateRequest
+    class ConsentCreateRequest < UCP::Model
+    end
+    # #/components/schemas/ConsentPurpose
+    class ConsentPurpose < UCP::Model
+      def description: () -> (::String)?
+      def granted: () -> (bool)?
+      def links: () -> (::Array[Link])?
+      def segments: () -> (::Hash[::String, untyped])?
+      def source: () -> ("business" | "platform")?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (::String)?, ?granted: (bool)?, ?links: (::Array[Link])?, ?segments: (::Hash[::String, untyped])?, ?source: ("business" | "platform")?, **untyped) -> void
+    end
+    # #/components/schemas/ConsentPurposeCompleteRequest
+    class ConsentPurposeCompleteRequest < UCP::Model
+      def granted: () -> (bool)?
+      def segments: () -> (::Hash[::String, untyped])?
+      def source: () -> ("business" | "platform")?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?granted: (bool)?, ?segments: (::Hash[::String, untyped])?, ?source: ("business" | "platform")?, **untyped) -> void
+    end
+    # #/components/schemas/ConsentPurposeCreateRequest
+    class ConsentPurposeCreateRequest < UCP::Model
+      def granted: () -> (bool)?
+      def segments: () -> (::Hash[::String, untyped])?
+      def source: () -> ("business" | "platform")?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?granted: (bool)?, ?segments: (::Hash[::String, untyped])?, ?source: ("business" | "platform")?, **untyped) -> void
+    end
+    # #/components/schemas/ConsentPurposeUpdateRequest
+    class ConsentPurposeUpdateRequest < UCP::Model
+      def granted: () -> (bool)?
+      def segments: () -> (::Hash[::String, untyped])?
+      def source: () -> ("business" | "platform")?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?granted: (bool)?, ?segments: (::Hash[::String, untyped])?, ?source: ("business" | "platform")?, **untyped) -> void
+    end
+    # #/components/schemas/ConsentSegment
+    class ConsentSegment < UCP::Model
+      def description: () -> (::String)?
+      def granted: () -> (bool)?
+      def links: () -> (::Array[Link])?
+      def source: () -> ("business" | "platform")?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (::String)?, ?granted: (bool)?, ?links: (::Array[Link])?, ?source: ("business" | "platform")?, **untyped) -> void
+    end
+    # #/components/schemas/ConsentSegmentCompleteRequest
+    class ConsentSegmentCompleteRequest < UCP::Model
+      def granted: () -> (bool)?
+      def source: () -> ("business" | "platform")?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?granted: (bool)?, ?source: ("business" | "platform")?, **untyped) -> void
+    end
+    # #/components/schemas/ConsentSegmentCreateRequest
+    class ConsentSegmentCreateRequest < UCP::Model
+      def granted: () -> (bool)?
+      def source: () -> ("business" | "platform")?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?granted: (bool)?, ?source: ("business" | "platform")?, **untyped) -> void
+    end
+    # #/components/schemas/ConsentSegmentUpdateRequest
+    class ConsentSegmentUpdateRequest < UCP::Model
+      def granted: () -> (bool)?
+      def source: () -> ("business" | "platform")?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?granted: (bool)?, ?source: ("business" | "platform")?, **untyped) -> void
+    end
+    # #/components/schemas/ConsentUpdateRequest
+    class ConsentUpdateRequest < UCP::Model
+    end
+    # #/components/schemas/ConstraintExpression
+    class ConstraintExpression < UCP::Model
+      def any_of: () -> (::Array[ConstraintExpression])?
+      def properties: () -> (::Hash[::String, untyped])?
+      def required: () -> (::Array[::String])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?any_of: (::Array[ConstraintExpression])?, ?properties: (::Hash[::String, untyped])?, ?required: (::Array[::String])?, **untyped) -> void
+    end
+    # #/components/schemas/ConstraintTarget
+    class ConstraintTarget < UCP::Model
+      def brand: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?brand: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ContentPart
+    class ContentPart < UCP::Model
+      def text: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?text: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Context
+    class Context < UCP::Model
+      def address_country: () -> (::String)?
+      def address_region: () -> (::String)?
+      def currency: () -> (::String)?
+      def eligibility: () -> (::Array[::String])?
+      def intent: () -> (::String)?
+      def language: () -> (::String)?
+      def location: () -> (::String)?
+      def payment: () -> (::Array[::Hash[::String, untyped]])?
+      def postal_code: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address_country: (::String)?, ?address_region: (::String)?, ?currency: (::String)?, ?eligibility: (::Array[::String])?, ?intent: (::String)?, ?language: (::String)?, ?location: (::String)?, ?payment: (::Array[::Hash[::String, untyped]])?, ?postal_code: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/DailyHour
+    class DailyHour < UCP::Model
+      def closes: () -> (::String)?
+      def day: () -> ("monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday")?
+      def opens: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?closes: (::String)?, ?day: ("monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday")?, ?opens: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Description
+    class Description < UCP::Model
+      def html: () -> (::String)?
+      def markdown: () -> (::String)?
+      def plain: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?html: (::String)?, ?markdown: (::String)?, ?plain: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/DetailOptionValue
+    class DetailOptionValue < UCP::Model
+      def available: () -> (bool)?
+      def exists: () -> (bool)?
+      def id: () -> (::String)?
+      def label: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?available: (bool)?, ?exists: (bool)?, ?id: (::String)?, ?label: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/DetailProduct
+    class DetailProduct < UCP::Model
+      def categories: () -> (::Array[Category])?
+      def description: () -> (Description)?
+      def handle: () -> (::String)?
+      def id: () -> (::String)?
+      def list_price_range: () -> (PriceRange)?
+      def media: () -> (::Array[untyped])?
+      def metadata: () -> (::Hash[::String, untyped])?
+      def options: () -> (::Array[::Hash[::String, untyped]])?
+      def price_range: () -> (PriceRange)?
+      def rating: () -> (Rating)?
+      def selected: () -> (::Array[SelectedOption])?
+      def tags: () -> (::Array[::String])?
+      def title: () -> (::String)?
+      def url: () -> (::String)?
+      def variants: () -> (::Array[Variant])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?categories: (::Array[Category])?, ?description: (Description)?, ?handle: (::String)?, ?id: (::String)?, ?list_price_range: (PriceRange)?, ?media: (::Array[untyped])?, ?metadata: (::Hash[::String, untyped])?, ?options: (::Array[::Hash[::String, untyped]])?, ?price_range: (PriceRange)?, ?rating: (Rating)?, ?selected: (::Array[SelectedOption])?, ?tags: (::Array[::String])?, ?title: (::String)?, ?url: (::String)?, ?variants: (::Array[Variant])?, **untyped) -> void
+    end
+    # #/components/schemas/DiscountsObject
+    class DiscountsObject < UCP::Model
+      def applied: () -> (::Array[AppliedDiscount])?
+      def codes: () -> (::Array[::String])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?applied: (::Array[AppliedDiscount])?, ?codes: (::Array[::String])?, **untyped) -> void
+    end
+    # #/components/schemas/DiscountsObjectCreateRequest
+    class DiscountsObjectCreateRequest < UCP::Model
+      def codes: () -> (::Array[::String])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?codes: (::Array[::String])?, **untyped) -> void
+    end
+    # #/components/schemas/DiscountsObjectUpdateRequest
+    class DiscountsObjectUpdateRequest < UCP::Model
+      def codes: () -> (::Array[::String])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?codes: (::Array[::String])?, **untyped) -> void
+    end
+    # #/components/schemas/EarningBreakdown
+    class EarningBreakdown < UCP::Model
+      def amount: () -> (::Integer)?
+      def benefit_id: () -> (::String)?
+      def description: () -> (::String)?
+      def id: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?benefit_id: (::String)?, ?description: (::String)?, ?id: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/EarningForecast
+    class EarningForecast < UCP::Model
+      def amount: () -> (::Integer)?
+      def breakdown: () -> (::Array[EarningBreakdown])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?breakdown: (::Array[EarningBreakdown])?, **untyped) -> void
+    end
+    # #/components/schemas/EmbeddedConfig
+    class EmbeddedConfig < UCP::Model
+      def color_scheme: () -> (::Array["light" | "dark"])?
+      def delegate: () -> (::Array[::String])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?color_scheme: (::Array["light" | "dark"])?, ?delegate: (::Array[::String])?, **untyped) -> void
+    end
+    # #/components/schemas/EmbeddedErrorResponse
+    class EmbeddedErrorResponse < UCP::Value
+    end
+    # #/components/schemas/EmbeddedMessage
+    class EmbeddedMessage < UCP::Value
+    end
+    # #/components/schemas/EmbeddedMessageRequest
+    class EmbeddedMessageRequest < UCP::Model
+      def id: () -> (untyped)?
+      def jsonrpc: () -> (::String)?
+      def field_method: () -> (::String)?
+      def params: () -> (::Hash[::String, untyped])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (untyped)?, ?jsonrpc: (::String)?, ?field_method: (::String)?, ?params: (::Hash[::String, untyped])?, **untyped) -> void
+    end
+    # #/components/schemas/EmbeddedMessageResponse
+    class EmbeddedMessageResponse < UCP::Model
+      def id: () -> (untyped)?
+      def jsonrpc: () -> (::String)?
+      def result: () -> (::Hash[::String, untyped])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (untyped)?, ?jsonrpc: (::String)?, ?result: (::Hash[::String, untyped])?, **untyped) -> void
+    end
+    # #/components/schemas/ErrorCode
+    class ErrorCode < UCP::Value
+    end
+    # #/components/schemas/ErrorResponse
+    class ErrorResponse < UCP::Model
+      def continue_url: () -> (::String)?
+      def messages: () -> (::Array[Message])?
+      def ucp: () -> (UcpError)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?continue_url: (::String)?, ?messages: (::Array[Message])?, ?ucp: (UcpError)?, **untyped) -> void
+    end
+    # #/components/schemas/ExceptionHour
+    class ExceptionHour < UCP::Model
+      def closes: () -> (::String)?
+      def opens: () -> (::String)?
+      def title: () -> (::String)?
+      def valid_from: () -> (::String)?
+      def valid_through: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?closes: (::String)?, ?opens: (::String)?, ?title: (::String)?, ?valid_from: (::String)?, ?valid_through: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Expectation
+    class Expectation < UCP::Model
+      def description: () -> (::String)?
+      def destination: () -> (PostalAddress)?
+      def fulfillable_on: () -> (::String)?
+      def id: () -> (::String)?
+      def line_items: () -> (::Array[::Hash[::String, untyped]])?
+      def method_type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (::String)?, ?destination: (PostalAddress)?, ?fulfillable_on: (::String)?, ?id: (::String)?, ?line_items: (::Array[::Hash[::String, untyped]])?, ?method_type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Extension
+    class Extension < UCP::Model
+      def description: () -> (::String)?
+      def params: () -> (::Hash[::String, untyped])?
+      def uri: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (::String)?, ?params: (::Hash[::String, untyped])?, ?uri: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Fulfillment
+    class Fulfillment < UCP::Model
+      def available_methods: () -> (::Array[FulfillmentAvailableMethod])?
+      def field_methods: () -> (::Array[untyped])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?available_methods: (::Array[FulfillmentAvailableMethod])?, ?field_methods: (::Array[untyped])?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentAvailableMethod
+    class FulfillmentAvailableMethod < UCP::Model
+      def description: () -> (::String)?
+      def fulfillable_on: () -> (untyped)?
+      def line_item_ids: () -> (::Array[::String])?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (::String)?, ?fulfillable_on: (untyped)?, ?line_item_ids: (::Array[::String])?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentBusinessSchema
+    class FulfillmentBusinessSchema < UCP::Model
+      def config: () -> (BusinessFulfillmentConfig)?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (BusinessFulfillmentConfig)?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentCreateRequest
+    class FulfillmentCreateRequest < UCP::Model
+      def field_methods: () -> (::Array[untyped])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?field_methods: (::Array[untyped])?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentDestination
+    class FulfillmentDestination < UCP::Value
+    end
+    # #/components/schemas/FulfillmentDestinationBase
+    class FulfillmentDestinationBase < UCP::Model
+      def id: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentDestinationFilter
+    class FulfillmentDestinationFilter < UCP::Model
+      def address_country: () -> (::String)?
+      def address_region: () -> (::String)?
+      def location: () -> (::String)?
+      def postal_code: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address_country: (::String)?, ?address_region: (::String)?, ?location: (::String)?, ?postal_code: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentDetailProduct
+    class FulfillmentDetailProduct < UCP::Model
+      def categories: () -> (::Array[Category])?
+      def description: () -> (Description)?
+      def handle: () -> (::String)?
+      def id: () -> (::String)?
+      def list_price_range: () -> (PriceRange)?
+      def media: () -> (::Array[untyped])?
+      def metadata: () -> (::Hash[::String, untyped])?
+      def options: () -> (::Array[::Hash[::String, untyped]])?
+      def price_range: () -> (PriceRange)?
+      def rating: () -> (Rating)?
+      def selected: () -> (::Array[SelectedOption])?
+      def tags: () -> (::Array[::String])?
+      def title: () -> (::String)?
+      def url: () -> (::String)?
+      def variants: () -> (::Array[FulfillmentVariant])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?categories: (::Array[Category])?, ?description: (Description)?, ?handle: (::String)?, ?id: (::String)?, ?list_price_range: (PriceRange)?, ?media: (::Array[untyped])?, ?metadata: (::Hash[::String, untyped])?, ?options: (::Array[::Hash[::String, untyped]])?, ?price_range: (PriceRange)?, ?rating: (Rating)?, ?selected: (::Array[SelectedOption])?, ?tags: (::Array[::String])?, ?title: (::String)?, ?url: (::String)?, ?variants: (::Array[FulfillmentVariant])?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentEvent
+    class FulfillmentEvent < UCP::Model
+      def carrier: () -> (::String)?
+      def description: () -> (::String)?
+      def id: () -> (::String)?
+      def line_items: () -> (::Array[::Hash[::String, untyped]])?
+      def occurred_at: () -> (::String)?
+      def tracking_number: () -> (::String)?
+      def tracking_url: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?carrier: (::String)?, ?description: (::String)?, ?id: (::String)?, ?line_items: (::Array[::Hash[::String, untyped]])?, ?occurred_at: (::String)?, ?tracking_number: (::String)?, ?tracking_url: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentGroup
+    class FulfillmentGroup < UCP::Model
+      def id: () -> (::String)?
+      def line_item_ids: () -> (::Array[::String])?
+      def options: () -> (::Array[FulfillmentOption])?
+      def selected_option_id: () -> (untyped)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?line_item_ids: (::Array[::String])?, ?options: (::Array[FulfillmentOption])?, ?selected_option_id: (untyped)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentGroupCreateRequest
+    class FulfillmentGroupCreateRequest < UCP::Model
+      def selected_option_id: () -> (untyped)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?selected_option_id: (untyped)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentGroupUpdateRequest
+    class FulfillmentGroupUpdateRequest < UCP::Model
+      def id: () -> (::String)?
+      def selected_option_id: () -> (untyped)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?selected_option_id: (untyped)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentLookupProduct
+    class FulfillmentLookupProduct < UCP::Model
+      def categories: () -> (::Array[Category])?
+      def description: () -> (Description)?
+      def handle: () -> (::String)?
+      def id: () -> (::String)?
+      def list_price_range: () -> (PriceRange)?
+      def media: () -> (::Array[untyped])?
+      def metadata: () -> (::Hash[::String, untyped])?
+      def options: () -> (::Array[ProductOption])?
+      def price_range: () -> (PriceRange)?
+      def rating: () -> (Rating)?
+      def tags: () -> (::Array[::String])?
+      def title: () -> (::String)?
+      def url: () -> (::String)?
+      def variants: () -> (::Array[FulfillmentLookupVariant])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?categories: (::Array[Category])?, ?description: (Description)?, ?handle: (::String)?, ?id: (::String)?, ?list_price_range: (PriceRange)?, ?media: (::Array[untyped])?, ?metadata: (::Hash[::String, untyped])?, ?options: (::Array[ProductOption])?, ?price_range: (PriceRange)?, ?rating: (Rating)?, ?tags: (::Array[::String])?, ?title: (::String)?, ?url: (::String)?, ?variants: (::Array[FulfillmentLookupVariant])?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentLookupVariant
+    class FulfillmentLookupVariant < UCP::Model
+      def availability: () -> (Availability)?
+      def barcodes: () -> (::Array[::Hash[::String, untyped]])?
+      def categories: () -> (::Array[Category])?
+      def description: () -> (Description)?
+      def fulfillment: () -> (CatalogFulfillment)?
+      def handle: () -> (::String)?
+      def id: () -> (::String)?
+      def inputs: () -> (::Array[InputCorrelation])?
+      def list_price: () -> (Price)?
+      def media: () -> (::Array[untyped])?
+      def metadata: () -> (::Hash[::String, untyped])?
+      def options: () -> (::Array[SelectedOption])?
+      def price: () -> (Price)?
+      def quantity_unit: () -> (QuantityUnit)?
+      def rating: () -> (Rating)?
+      def seller: () -> (::Hash[::String, untyped])?
+      def sku: () -> (::String)?
+      def tags: () -> (::Array[::String])?
+      def title: () -> (::String)?
+      def unit_price: () -> (UnitPrice)?
+      def url: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?availability: (Availability)?, ?barcodes: (::Array[::Hash[::String, untyped]])?, ?categories: (::Array[Category])?, ?description: (Description)?, ?fulfillment: (CatalogFulfillment)?, ?handle: (::String)?, ?id: (::String)?, ?inputs: (::Array[InputCorrelation])?, ?list_price: (Price)?, ?media: (::Array[untyped])?, ?metadata: (::Hash[::String, untyped])?, ?options: (::Array[SelectedOption])?, ?price: (Price)?, ?quantity_unit: (QuantityUnit)?, ?rating: (Rating)?, ?seller: (::Hash[::String, untyped])?, ?sku: (::String)?, ?tags: (::Array[::String])?, ?title: (::String)?, ?unit_price: (UnitPrice)?, ?url: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentMethod
+    class FulfillmentMethod < UCP::Value
+    end
+    # #/components/schemas/FulfillmentMethodBase
+    class FulfillmentMethodBase < UCP::Model
+      def destinations: () -> (::Array[untyped])?
+      def groups: () -> (::Array[FulfillmentGroup])?
+      def id: () -> (::String)?
+      def line_item_ids: () -> (::Array[::String])?
+      def selected_destination_id: () -> (untyped)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?destinations: (::Array[untyped])?, ?groups: (::Array[FulfillmentGroup])?, ?id: (::String)?, ?line_item_ids: (::Array[::String])?, ?selected_destination_id: (untyped)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentMethodCreateRequest
+    class FulfillmentMethodCreateRequest < UCP::Value
+    end
+    # #/components/schemas/FulfillmentMethodCreateRequestBase
+    class FulfillmentMethodCreateRequestBase < UCP::Model
+      def groups: () -> (::Array[FulfillmentGroupCreateRequest])?
+      def selected_destination_id: () -> (untyped)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?groups: (::Array[FulfillmentGroupCreateRequest])?, ?selected_destination_id: (untyped)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentMethodUpdateRequest
+    class FulfillmentMethodUpdateRequest < UCP::Value
+    end
+    # #/components/schemas/FulfillmentMethodUpdateRequestBase
+    class FulfillmentMethodUpdateRequestBase < UCP::Model
+      def groups: () -> (::Array[FulfillmentGroupUpdateRequest])?
+      def id: () -> (::String)?
+      def line_item_ids: () -> (::Array[::String])?
+      def selected_destination_id: () -> (untyped)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?groups: (::Array[FulfillmentGroupUpdateRequest])?, ?id: (::String)?, ?line_item_ids: (::Array[::String])?, ?selected_destination_id: (untyped)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentOption
+    class FulfillmentOption < UCP::Model
+      def carrier: () -> (::String)?
+      def description: () -> (Description)?
+      def earliest_fulfillment_time: () -> (::String)?
+      def id: () -> (::String)?
+      def latest_fulfillment_time: () -> (::String)?
+      def title: () -> (::String)?
+      def totals: () -> (::Array[Total])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?carrier: (::String)?, ?description: (Description)?, ?earliest_fulfillment_time: (::String)?, ?id: (::String)?, ?latest_fulfillment_time: (::String)?, ?title: (::String)?, ?totals: (::Array[Total])?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentOptionBase
+    class FulfillmentOptionBase < UCP::Model
+      def description: () -> (Description)?
+      def id: () -> (::String)?
+      def title: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (Description)?, ?id: (::String)?, ?title: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentPlatformSchema
+    class FulfillmentPlatformSchema < UCP::Model
+      def config: () -> (PlatformFulfillmentConfig)?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (PlatformFulfillmentConfig)?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentProduct
+    class FulfillmentProduct < UCP::Model
+      def categories: () -> (::Array[Category])?
+      def description: () -> (Description)?
+      def handle: () -> (::String)?
+      def id: () -> (::String)?
+      def list_price_range: () -> (PriceRange)?
+      def media: () -> (::Array[untyped])?
+      def metadata: () -> (::Hash[::String, untyped])?
+      def options: () -> (::Array[ProductOption])?
+      def price_range: () -> (PriceRange)?
+      def rating: () -> (Rating)?
+      def tags: () -> (::Array[::String])?
+      def title: () -> (::String)?
+      def url: () -> (::String)?
+      def variants: () -> (::Array[FulfillmentVariant])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?categories: (::Array[Category])?, ?description: (Description)?, ?handle: (::String)?, ?id: (::String)?, ?list_price_range: (PriceRange)?, ?media: (::Array[untyped])?, ?metadata: (::Hash[::String, untyped])?, ?options: (::Array[ProductOption])?, ?price_range: (PriceRange)?, ?rating: (Rating)?, ?tags: (::Array[::String])?, ?title: (::String)?, ?url: (::String)?, ?variants: (::Array[FulfillmentVariant])?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentSearchFilters
+    class FulfillmentSearchFilters < UCP::Model
+      def categories: () -> (::Array[::String])?
+      def fulfills_to: () -> (FulfillmentDestinationFilter)?
+      def field_methods: () -> (::Array[::String])?
+      def price: () -> (PriceFilter)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?categories: (::Array[::String])?, ?fulfills_to: (FulfillmentDestinationFilter)?, ?field_methods: (::Array[::String])?, ?price: (PriceFilter)?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentUpdateRequest
+    class FulfillmentUpdateRequest < UCP::Model
+      def field_methods: () -> (::Array[untyped])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?field_methods: (::Array[untyped])?, **untyped) -> void
+    end
+    # #/components/schemas/FulfillmentVariant
+    class FulfillmentVariant < UCP::Model
+      def availability: () -> (Availability)?
+      def barcodes: () -> (::Array[::Hash[::String, untyped]])?
+      def categories: () -> (::Array[Category])?
+      def description: () -> (Description)?
+      def fulfillment: () -> (CatalogFulfillment)?
+      def handle: () -> (::String)?
+      def id: () -> (::String)?
+      def list_price: () -> (Price)?
+      def media: () -> (::Array[untyped])?
+      def metadata: () -> (::Hash[::String, untyped])?
+      def options: () -> (::Array[SelectedOption])?
+      def price: () -> (Price)?
+      def quantity_unit: () -> (QuantityUnit)?
+      def rating: () -> (Rating)?
+      def seller: () -> (::Hash[::String, untyped])?
+      def sku: () -> (::String)?
+      def tags: () -> (::Array[::String])?
+      def title: () -> (::String)?
+      def unit_price: () -> (UnitPrice)?
+      def url: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?availability: (Availability)?, ?barcodes: (::Array[::Hash[::String, untyped]])?, ?categories: (::Array[Category])?, ?description: (Description)?, ?fulfillment: (CatalogFulfillment)?, ?handle: (::String)?, ?id: (::String)?, ?list_price: (Price)?, ?media: (::Array[untyped])?, ?metadata: (::Hash[::String, untyped])?, ?options: (::Array[SelectedOption])?, ?price: (Price)?, ?quantity_unit: (QuantityUnit)?, ?rating: (Rating)?, ?seller: (::Hash[::String, untyped])?, ?sku: (::String)?, ?tags: (::Array[::String])?, ?title: (::String)?, ?unit_price: (UnitPrice)?, ?url: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Geo
+    class Geo < UCP::Model
+      def latitude: () -> (::Numeric)?
+      def longitude: () -> (::Numeric)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?latitude: (::Numeric)?, ?longitude: (::Numeric)?, **untyped) -> void
+    end
+    # #/components/schemas/Id
+    class Id < UCP::Value
+    end
+    # #/components/schemas/IdentityLinkingBusinessSchema
+    class IdentityLinkingBusinessSchema < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/IdentityLinkingPlatformSchema
+    class IdentityLinkingPlatformSchema < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/InfoCode
+    class InfoCode < UCP::Value
+    end
+    # #/components/schemas/InputCorrelation
+    class InputCorrelation < UCP::Model
+      def id: () -> (::String)?
+      def match: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?match: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Instance
+    class Instance < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def id: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?id: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/InstrumentGroup
+    class InstrumentGroup < UCP::Model
+      def max: () -> (::Integer)?
+      def min: () -> (::Integer)?
+      def types: () -> (::Array[::String])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?max: (::Integer)?, ?min: (::Integer)?, ?types: (::Array[::String])?, **untyped) -> void
+    end
+    # #/components/schemas/Item
+    class Item < UCP::Model
+      def id: () -> (::String)?
+      def image_url: () -> (::String)?
+      def price: () -> (::Integer)?
+      def quantity_unit: () -> (QuantityUnit)?
+      def title: () -> (::String)?
+      def unit_price: () -> (UnitPrice)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?image_url: (::String)?, ?price: (::Integer)?, ?quantity_unit: (QuantityUnit)?, ?title: (::String)?, ?unit_price: (UnitPrice)?, **untyped) -> void
+    end
+    # #/components/schemas/ItemCreateRequest
+    class ItemCreateRequest < UCP::Model
+      def id: () -> (::String)?
+      def quantity_unit: () -> (QuantityUnit)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?quantity_unit: (QuantityUnit)?, **untyped) -> void
+    end
+    # #/components/schemas/ItemUpdateRequest
+    class ItemUpdateRequest < UCP::Model
+      def id: () -> (::String)?
+      def quantity_unit: () -> (QuantityUnit)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?quantity_unit: (QuantityUnit)?, **untyped) -> void
+    end
+    # #/components/schemas/Jsonrpc
+    class Jsonrpc < UCP::Value
+    end
+    # #/components/schemas/JsonrpcError
+    class JsonrpcError < UCP::Model
+      def code: () -> (::Integer)?
+      def data: () -> (untyped)?
+      def message: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?code: (::Integer)?, ?data: (untyped)?, ?message: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/JsonrpcErrorResponse
+    class JsonrpcErrorResponse < UCP::Model
+      def error: () -> (JsonrpcError)?
+      def id: () -> (untyped)?
+      def jsonrpc: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?error: (JsonrpcError)?, ?id: (untyped)?, ?jsonrpc: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/JsonrpcRequest
+    class JsonrpcRequest < UCP::Model
+      def id: () -> (untyped)?
+      def jsonrpc: () -> (::String)?
+      def field_method: () -> (::String)?
+      def params: () -> (untyped)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (untyped)?, ?jsonrpc: (::String)?, ?field_method: (::String)?, ?params: (untyped)?, **untyped) -> void
+    end
+    # #/components/schemas/JsonrpcSuccessResponse
+    class JsonrpcSuccessResponse < UCP::Model
+      def id: () -> (untyped)?
+      def jsonrpc: () -> (::String)?
+      def result: () -> (untyped)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (untyped)?, ?jsonrpc: (::String)?, ?result: (untyped)?, **untyped) -> void
+    end
+    # #/components/schemas/JwkPublicKey
+    class JwkPublicKey < UCP::Model
+      def alg: () -> (::String)?
+      def crv: () -> (::String)?
+      def kid: () -> (::String)?
+      def kty: () -> (::String)?
+      def use: () -> (::String)?
+      def x: () -> (::String)?
+      def y: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?alg: (::String)?, ?crv: (::String)?, ?kid: (::String)?, ?kty: (::String)?, ?use: (::String)?, ?x: (::String)?, ?y: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/LineItem
+    class LineItem < UCP::Model
+      def id: () -> (::String)?
+      def item: () -> (Item)?
+      def parent_id: () -> (::String)?
+      def quantity: () -> (::Integer)?
+      def totals: () -> (::Array[Total])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?item: (Item)?, ?parent_id: (::String)?, ?quantity: (::Integer)?, ?totals: (::Array[Total])?, **untyped) -> void
+    end
+    # #/components/schemas/LineItemCreateRequest
+    class LineItemCreateRequest < UCP::Model
+      def item: () -> (ItemCreateRequest)?
+      def quantity: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?item: (ItemCreateRequest)?, ?quantity: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/LineItemUpdateRequest
+    class LineItemUpdateRequest < UCP::Model
+      def id: () -> (::String)?
+      def item: () -> (ItemUpdateRequest)?
+      def parent_id: () -> (::String)?
+      def quantity: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?item: (ItemUpdateRequest)?, ?parent_id: (::String)?, ?quantity: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/Link
+    class Link < UCP::Model
+      def title: () -> (::String)?
+      def type: () -> (::String)?
+      def url: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?title: (::String)?, ?type: (::String)?, ?url: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Locality
+    class Locality < UCP::Model
+      def address_country: () -> (::String)?
+      def address_region: () -> (::String)?
+      def postal_code: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address_country: (::String)?, ?address_region: (::String)?, ?postal_code: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Location
+    class Location < UCP::Model
+      def address: () -> (PostalAddress)?
+      def amenities: () -> (::Hash[::String, untyped])?
+      def exception_hours: () -> (::Array[ExceptionHour])?
+      def geo: () -> (Geo)?
+      def hours: () -> (::Array[DailyHour])?
+      def id: () -> (::String)?
+      def name: () -> (::String)?
+      def timezone: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address: (PostalAddress)?, ?amenities: (::Hash[::String, untyped])?, ?exception_hours: (::Array[ExceptionHour])?, ?geo: (Geo)?, ?hours: (::Array[DailyHour])?, ?id: (::String)?, ?name: (::String)?, ?timezone: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/LocationDestination
+    class LocationDestination < UCP::Model
+      def address: () -> (PostalAddress)?
+      def id: () -> (::String)?
+      def name: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address: (PostalAddress)?, ?id: (::String)?, ?name: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/LocationDistance
+    class LocationDistance < UCP::Model
+      def center: () -> (Geo)?
+      def max: () -> (::Numeric)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?center: (Geo)?, ?max: (::Numeric)?, **untyped) -> void
+    end
+    # #/components/schemas/LocationFilter
+    class LocationFilter < UCP::Model
+      def amenities: () -> (::Array[untyped])?
+      def hours: () -> (::Hash[::String, untyped])?
+      def items: () -> (::Array[::String])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amenities: (::Array[untyped])?, ?hours: (::Hash[::String, untyped])?, ?items: (::Array[::String])?, **untyped) -> void
+    end
+    # #/components/schemas/LocationLookupRequest
+    class LocationLookupRequest < UCP::Model
+      def context: () -> (Context)?
+      def distance: () -> (LocationDistance)?
+      def filters: () -> (LocationFilter)?
+      def ids: () -> (::Array[::String])?
+      def serves: () -> (LocationServes)?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?context: (Context)?, ?distance: (LocationDistance)?, ?filters: (LocationFilter)?, ?ids: (::Array[::String])?, ?serves: (LocationServes)?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/LocationLookupResponse
+    class LocationLookupResponse < UCP::Model
+      def locations: () -> (::Array[LookupLocation])?
+      def messages: () -> (::Array[Message])?
+      def ucp: () -> (ResponseLocationSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?locations: (::Array[LookupLocation])?, ?messages: (::Array[Message])?, ?ucp: (ResponseLocationSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/LocationSearchRequest
+    class LocationSearchRequest < UCP::Model
+      def context: () -> (Context)?
+      def distance: () -> (LocationDistance)?
+      def filters: () -> (LocationFilter)?
+      def pagination: () -> (PaginationRequest)?
+      def query: () -> (::String)?
+      def serves: () -> (LocationServes)?
+      def signals: () -> (Signals)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?context: (Context)?, ?distance: (LocationDistance)?, ?filters: (LocationFilter)?, ?pagination: (PaginationRequest)?, ?query: (::String)?, ?serves: (LocationServes)?, ?signals: (Signals)?, **untyped) -> void
+    end
+    # #/components/schemas/LocationSearchResponse
+    class LocationSearchResponse < UCP::Model
+      def locations: () -> (::Array[Location])?
+      def messages: () -> (::Array[Message])?
+      def pagination: () -> (PaginationResponse)?
+      def ucp: () -> (ResponseLocationSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?locations: (::Array[Location])?, ?messages: (::Array[Message])?, ?pagination: (PaginationResponse)?, ?ucp: (ResponseLocationSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/LocationServes
+    class LocationServes < UCP::Model
+      def address: () -> (untyped)?
+      def point: () -> (Geo)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address: (untyped)?, ?point: (Geo)?, **untyped) -> void
+    end
+    # #/components/schemas/LocationSummary
+    class LocationSummary < UCP::Model
+      def address: () -> (PostalAddress)?
+      def id: () -> (::String)?
+      def name: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address: (PostalAddress)?, ?id: (::String)?, ?name: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/LookupLocation
+    class LookupLocation < UCP::Model
+      def address: () -> (PostalAddress)?
+      def amenities: () -> (::Hash[::String, untyped])?
+      def exception_hours: () -> (::Array[ExceptionHour])?
+      def geo: () -> (Geo)?
+      def hours: () -> (::Array[DailyHour])?
+      def id: () -> (::String)?
+      def inputs: () -> (::Array[::Hash[::String, untyped]])?
+      def name: () -> (::String)?
+      def timezone: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address: (PostalAddress)?, ?amenities: (::Hash[::String, untyped])?, ?exception_hours: (::Array[ExceptionHour])?, ?geo: (Geo)?, ?hours: (::Array[DailyHour])?, ?id: (::String)?, ?inputs: (::Array[::Hash[::String, untyped]])?, ?name: (::String)?, ?timezone: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/LookupVariant
+    class LookupVariant < UCP::Model
+      def availability: () -> (Availability)?
+      def barcodes: () -> (::Array[::Hash[::String, untyped]])?
+      def categories: () -> (::Array[Category])?
+      def description: () -> (Description)?
+      def handle: () -> (::String)?
+      def id: () -> (::String)?
+      def inputs: () -> (::Array[InputCorrelation])?
+      def list_price: () -> (Price)?
+      def media: () -> (::Array[untyped])?
+      def metadata: () -> (::Hash[::String, untyped])?
+      def options: () -> (::Array[SelectedOption])?
+      def price: () -> (Price)?
+      def quantity_unit: () -> (QuantityUnit)?
+      def rating: () -> (Rating)?
+      def seller: () -> (::Hash[::String, untyped])?
+      def sku: () -> (::String)?
+      def tags: () -> (::Array[::String])?
+      def title: () -> (::String)?
+      def unit_price: () -> (UnitPrice)?
+      def url: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?availability: (Availability)?, ?barcodes: (::Array[::Hash[::String, untyped]])?, ?categories: (::Array[Category])?, ?description: (Description)?, ?handle: (::String)?, ?id: (::String)?, ?inputs: (::Array[InputCorrelation])?, ?list_price: (Price)?, ?media: (::Array[untyped])?, ?metadata: (::Hash[::String, untyped])?, ?options: (::Array[SelectedOption])?, ?price: (Price)?, ?quantity_unit: (QuantityUnit)?, ?rating: (Rating)?, ?seller: (::Hash[::String, untyped])?, ?sku: (::String)?, ?tags: (::Array[::String])?, ?title: (::String)?, ?unit_price: (UnitPrice)?, ?url: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Loyalty
+    class Loyalty < UCP::Model
+    end
+    # #/components/schemas/LoyaltyMembership
+    class LoyaltyMembership < UCP::Model
+      def display_id: () -> (::String)?
+      def id: () -> (::String)?
+      def name: () -> (::String)?
+      def provisional: () -> (bool)?
+      def rewards: () -> (::Array[MembershipReward])?
+      def tiers: () -> (::Array[MembershipTier])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?display_id: (::String)?, ?id: (::String)?, ?name: (::String)?, ?provisional: (bool)?, ?rewards: (::Array[MembershipReward])?, ?tiers: (::Array[MembershipTier])?, **untyped) -> void
+    end
+    # #/components/schemas/MapOrder
+    class MapOrder < UCP::Model
+    end
+    # #/components/schemas/McpToolCall
+    class McpToolCall < UCP::Value
+    end
+    # #/components/schemas/McpToolCallRequest
+    class McpToolCallRequest < UCP::Model
+      def id: () -> (untyped)?
+      def jsonrpc: () -> (::String)?
+      def field_method: () -> (::String)?
+      def params: () -> (::Hash[::String, untyped])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (untyped)?, ?jsonrpc: (::String)?, ?field_method: (::String)?, ?params: (::Hash[::String, untyped])?, **untyped) -> void
+    end
+    # #/components/schemas/McpToolCallResponse
+    class McpToolCallResponse < UCP::Model
+      def id: () -> (untyped)?
+      def jsonrpc: () -> (::String)?
+      def result: () -> (::Hash[::String, untyped])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (untyped)?, ?jsonrpc: (::String)?, ?result: (::Hash[::String, untyped])?, **untyped) -> void
+    end
+    # #/components/schemas/Measure
+    class Measure < UCP::Model
+      def display_text: () -> (::String)?
+      def scale: () -> (::Integer)?
+      def unit: () -> (::String)?
+      def field_value: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?display_text: (::String)?, ?scale: (::Integer)?, ?unit: (::String)?, ?field_value: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/Media
+    class Media < UCP::Value
+    end
+    # #/components/schemas/MediaBase
+    class MediaBase < UCP::Model
+      def alt_text: () -> (::String)?
+      def duration: () -> (::Integer)?
+      def height: () -> (::Integer)?
+      def name: () -> (::String)?
+      def preview: () -> (::Hash[::String, untyped])?
+      def sources: () -> (::Array[MediaSource])?
+      def type: () -> (::String)?
+      def url: () -> (::String)?
+      def width: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?alt_text: (::String)?, ?duration: (::Integer)?, ?height: (::Integer)?, ?name: (::String)?, ?preview: (::Hash[::String, untyped])?, ?sources: (::Array[MediaSource])?, ?type: (::String)?, ?url: (::String)?, ?width: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/MediaExternalVideo
+    class MediaExternalVideo < UCP::Model
+      def alt_text: () -> (::String)?
+      def duration: () -> (::Integer)?
+      def height: () -> (::Integer)?
+      def name: () -> (::String)?
+      def preview: () -> (::Hash[::String, untyped])?
+      def sources: () -> (::Array[MediaSource])?
+      def type: () -> (::String)?
+      def url: () -> (::String)?
+      def width: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?alt_text: (::String)?, ?duration: (::Integer)?, ?height: (::Integer)?, ?name: (::String)?, ?preview: (::Hash[::String, untyped])?, ?sources: (::Array[MediaSource])?, ?type: (::String)?, ?url: (::String)?, ?width: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/MediaImage
+    class MediaImage < UCP::Model
+      def alt_text: () -> (::String)?
+      def duration: () -> (::Integer)?
+      def height: () -> (::Integer)?
+      def name: () -> (::String)?
+      def preview: () -> (::Hash[::String, untyped])?
+      def sources: () -> (::Array[MediaSource])?
+      def type: () -> (::String)?
+      def url: () -> (::String)?
+      def width: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?alt_text: (::String)?, ?duration: (::Integer)?, ?height: (::Integer)?, ?name: (::String)?, ?preview: (::Hash[::String, untyped])?, ?sources: (::Array[MediaSource])?, ?type: (::String)?, ?url: (::String)?, ?width: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/MediaModel3d
+    class MediaModel3d < UCP::Model
+      def alt_text: () -> (::String)?
+      def duration: () -> (::Integer)?
+      def height: () -> (::Integer)?
+      def name: () -> (::String)?
+      def preview: () -> (::Hash[::String, untyped])?
+      def sources: () -> (::Array[MediaSource])?
+      def type: () -> (::String)?
+      def url: () -> (::String)?
+      def width: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?alt_text: (::String)?, ?duration: (::Integer)?, ?height: (::Integer)?, ?name: (::String)?, ?preview: (::Hash[::String, untyped])?, ?sources: (::Array[MediaSource])?, ?type: (::String)?, ?url: (::String)?, ?width: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/MediaSource
+    class MediaSource < UCP::Model
+      def filesize: () -> (::Integer)?
+      def field_format: () -> (::String)?
+      def height: () -> (::Integer)?
+      def mime_type: () -> (::String)?
+      def url: () -> (::String)?
+      def width: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?filesize: (::Integer)?, ?field_format: (::String)?, ?height: (::Integer)?, ?mime_type: (::String)?, ?url: (::String)?, ?width: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/MediaVideo
+    class MediaVideo < UCP::Model
+      def alt_text: () -> (::String)?
+      def duration: () -> (::Integer)?
+      def height: () -> (::Integer)?
+      def name: () -> (::String)?
+      def preview: () -> (::Hash[::String, untyped])?
+      def sources: () -> (::Array[MediaSource])?
+      def type: () -> (::String)?
+      def url: () -> (::String)?
+      def width: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?alt_text: (::String)?, ?duration: (::Integer)?, ?height: (::Integer)?, ?name: (::String)?, ?preview: (::Hash[::String, untyped])?, ?sources: (::Array[MediaSource])?, ?type: (::String)?, ?url: (::String)?, ?width: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/Members
+    class Members < UCP::Model
+      def map_order: () -> (MapOrder)?
+      def request_constraints: () -> (RequestConstraints)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?map_order: (MapOrder)?, ?request_constraints: (RequestConstraints)?, **untyped) -> void
+    end
+    # #/components/schemas/MembershipReward
+    class MembershipReward < UCP::Model
+      def currency: () -> (RewardCurrency)?
+      def earning_forecast: () -> (EarningForecast)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?currency: (RewardCurrency)?, ?earning_forecast: (EarningForecast)?, **untyped) -> void
+    end
+    # #/components/schemas/MembershipTier
+    class MembershipTier < UCP::Model
+      def benefits: () -> (::Array[MembershipTierBenefit])?
+      def id: () -> (::String)?
+      def name: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?benefits: (::Array[MembershipTierBenefit])?, ?id: (::String)?, ?name: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/MembershipTierBenefit
+    class MembershipTierBenefit < UCP::Model
+      def description: () -> (::String)?
+      def id: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (::String)?, ?id: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/MerchantAuthorization
+    class MerchantAuthorization < UCP::Value
+    end
+    # #/components/schemas/Message
+    class Message < UCP::Model
+    end
+    # #/components/schemas/MessageError
+    class MessageError < UCP::Model
+      def code: () -> (::String)?
+      def content: () -> (::String)?
+      def content_type: () -> ("plain" | "markdown")?
+      def path: () -> (::String)?
+      def severity: () -> ("recoverable" | "requires_buyer_input" | "requires_buyer_review" | "unrecoverable")?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?code: (::String)?, ?content: (::String)?, ?content_type: ("plain" | "markdown")?, ?path: (::String)?, ?severity: ("recoverable" | "requires_buyer_input" | "requires_buyer_review" | "unrecoverable")?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/MessageInfo
+    class MessageInfo < UCP::Model
+      def code: () -> (::String)?
+      def content: () -> (::String)?
+      def content_type: () -> ("plain" | "markdown")?
+      def path: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?code: (::String)?, ?content: (::String)?, ?content_type: ("plain" | "markdown")?, ?path: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/MessageWarning
+    class MessageWarning < UCP::Model
+      def code: () -> (::String)?
+      def content: () -> (::String)?
+      def content_type: () -> ("plain" | "markdown")?
+      def image_url: () -> (::String)?
+      def path: () -> (::String)?
+      def presentation: () -> (::String)?
+      def type: () -> (::String)?
+      def url: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?code: (::String)?, ?content: (::String)?, ?content_type: ("plain" | "markdown")?, ?image_url: (::String)?, ?path: (::String)?, ?presentation: (::String)?, ?type: (::String)?, ?url: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Meta
+    class Meta < UCP::Model
+      def idempotency_key: () -> (::String)?
+      def ucp_agent: () -> (UcpAgent)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?idempotency_key: (::String)?, ?ucp_agent: (UcpAgent)?, **untyped) -> void
+    end
+    # #/components/schemas/Method
+    class Method < UCP::Value
+    end
+    # #/components/schemas/NetworkTokenCredential
+    class NetworkTokenCredential < UCP::Model
+      def cryptogram: () -> (::String)?
+      def eci_value: () -> (::String)?
+      def expiry_month: () -> (::Integer)?
+      def expiry_year: () -> (::Integer)?
+      def name: () -> (::String)?
+      def number: () -> (::String)?
+      def token_requestor_id: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?cryptogram: (::String)?, ?eci_value: (::String)?, ?expiry_month: (::Integer)?, ?expiry_year: (::Integer)?, ?name: (::String)?, ?number: (::String)?, ?token_requestor_id: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Oauth2Provider
+    class Oauth2Provider < UCP::Model
+      def auth_url: () -> (::String)?
+      def required_claims: () -> (::Array[::String])?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?auth_url: (::String)?, ?required_claims: (::Array[::String])?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/OptionValue
+    class OptionValue < UCP::Model
+      def id: () -> (::String)?
+      def label: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?label: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Order
+    class Order < UCP::Model
+      def adjustments: () -> (::Array[Adjustment])?
+      def attribution: () -> (Attribution)?
+      def checkout_id: () -> (::String)?
+      def currency: () -> (::String)?
+      def fulfillment: () -> (::Hash[::String, untyped])?
+      def id: () -> (::String)?
+      def label: () -> (::String)?
+      def line_items: () -> (::Array[OrderLineItem])?
+      def messages: () -> (::Array[Message])?
+      def payment: () -> (OrderPayment)?
+      def permalink_url: () -> (::String)?
+      def policies: () -> (::Array[Policy])?
+      def totals: () -> (::Array[untyped])?
+      def ucp: () -> (ResponseOrderSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?adjustments: (::Array[Adjustment])?, ?attribution: (Attribution)?, ?checkout_id: (::String)?, ?currency: (::String)?, ?fulfillment: (::Hash[::String, untyped])?, ?id: (::String)?, ?label: (::String)?, ?line_items: (::Array[OrderLineItem])?, ?messages: (::Array[Message])?, ?payment: (OrderPayment)?, ?permalink_url: (::String)?, ?policies: (::Array[Policy])?, ?totals: (::Array[untyped])?, ?ucp: (ResponseOrderSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/OrderConfirmation
+    class OrderConfirmation < UCP::Model
+      def id: () -> (::String)?
+      def label: () -> (::String)?
+      def permalink_url: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?label: (::String)?, ?permalink_url: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/OrderLineItem
+    class OrderLineItem < UCP::Model
+      def id: () -> (::String)?
+      def item: () -> (Item)?
+      def parent_id: () -> (::String)?
+      def quantity: () -> (::Hash[::String, untyped])?
+      def status: () -> ("processing" | "partial" | "fulfilled" | "removed")?
+      def totals: () -> (::Array[Total])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?item: (Item)?, ?parent_id: (::String)?, ?quantity: (::Hash[::String, untyped])?, ?status: ("processing" | "partial" | "fulfilled" | "removed")?, ?totals: (::Array[Total])?, **untyped) -> void
+    end
+    # #/components/schemas/OrderPayment
+    class OrderPayment < UCP::Model
+      def accepted_term: () -> (PaymentTerm)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?accepted_term: (PaymentTerm)?, **untyped) -> void
+    end
+    # #/components/schemas/OrderPlatformSchema
+    class OrderPlatformSchema < UCP::Model
+      def webhook_url: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?webhook_url: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaginationRequest
+    class PaginationRequest < UCP::Model
+      def cursor: () -> (::String)?
+      def limit: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?cursor: (::String)?, ?limit: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/PaginationResponse
+    class PaginationResponse < UCP::Model
+      def cursor: () -> (::String)?
+      def has_next_page: () -> (bool)?
+      def total_count: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?cursor: (::String)?, ?has_next_page: (bool)?, ?total_count: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/PanCredential
+    class PanCredential < UCP::Model
+      def cvc: () -> (::String)?
+      def expiry_month: () -> (::Integer)?
+      def expiry_year: () -> (::Integer)?
+      def name: () -> (::String)?
+      def number: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?cvc: (::String)?, ?expiry_month: (::Integer)?, ?expiry_year: (::Integer)?, ?name: (::String)?, ?number: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Part
+    class Part < UCP::Model
+      def data: () -> (::Hash[::String, untyped])?
+      def kind: () -> (::String)?
+      def text: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?data: (::Hash[::String, untyped])?, ?kind: (::String)?, ?text: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Payment
+    class Payment < UCP::Model
+      def instruments: () -> (::Array[SelectedPaymentInstrument])?
+      def selected_term_id: () -> (::String)?
+      def terms: () -> (::Array[PaymentTerm])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?instruments: (::Array[SelectedPaymentInstrument])?, ?selected_term_id: (::String)?, ?terms: (::Array[PaymentTerm])?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentAp2MandateErrorCode
+    class PaymentAp2MandateErrorCode < UCP::Value
+    end
+    # #/components/schemas/PaymentCompleteRequest
+    class PaymentCompleteRequest < UCP::Model
+      def instruments: () -> (::Array[SelectedPaymentInstrument])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?instruments: (::Array[SelectedPaymentInstrument])?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentCreateRequest
+    class PaymentCreateRequest < UCP::Model
+      def instruments: () -> (::Array[SelectedPaymentInstrument])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?instruments: (::Array[SelectedPaymentInstrument])?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentCredential
+    class PaymentCredential < UCP::Model
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentHandlerBase
+    class PaymentHandlerBase < UCP::Model
+      def available_instruments: () -> (::Array[AvailablePaymentInstrument])?
+      def config: () -> (::Hash[::String, untyped])?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?available_instruments: (::Array[AvailablePaymentInstrument])?, ?config: (::Hash[::String, untyped])?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentHandlerBusinessSchema
+    class PaymentHandlerBusinessSchema < UCP::Model
+      def available_instruments: () -> (::Array[AvailablePaymentInstrument])?
+      def config: () -> (::Hash[::String, untyped])?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?available_instruments: (::Array[AvailablePaymentInstrument])?, ?config: (::Hash[::String, untyped])?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentHandlerPlatformSchema
+    class PaymentHandlerPlatformSchema < UCP::Model
+      def available_instruments: () -> (::Array[AvailablePaymentInstrument])?
+      def config: () -> (::Hash[::String, untyped])?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?available_instruments: (::Array[AvailablePaymentInstrument])?, ?config: (::Hash[::String, untyped])?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentHandlerResponseSchema
+    class PaymentHandlerResponseSchema < UCP::Model
+      def available_instruments: () -> (::Array[AvailablePaymentInstrument])?
+      def config: () -> (::Hash[::String, untyped])?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?available_instruments: (::Array[AvailablePaymentInstrument])?, ?config: (::Hash[::String, untyped])?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentIdentity
+    class PaymentIdentity < UCP::Model
+      def access_token: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?access_token: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentInstrument
+    class PaymentInstrument < UCP::Model
+      def amount: () -> (::Integer)?
+      def billing_address: () -> (PostalAddress)?
+      def credential: () -> (PaymentCredential)?
+      def field_display: () -> (::Hash[::String, untyped])?
+      def handler_id: () -> (::String)?
+      def id: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?billing_address: (PostalAddress)?, ?credential: (PaymentCredential)?, ?field_display: (::Hash[::String, untyped])?, ?handler_id: (::String)?, ?id: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentSchedule
+    class PaymentSchedule < UCP::Model
+      def amount: () -> (::Integer)?
+      def description: () -> (Description)?
+      def due_at: () -> (::String)?
+      def id: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?description: (Description)?, ?due_at: (::String)?, ?id: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentSplitPaymentsBusinessSchema
+    class PaymentSplitPaymentsBusinessSchema < UCP::Model
+      def config: () -> (BusinessSplitPaymentsConfig)?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (BusinessSplitPaymentsConfig)?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentTerm
+    class PaymentTerm < UCP::Model
+      def description: () -> (Description)?
+      def id: () -> (::String)?
+      def schedules: () -> (::Array[PaymentSchedule])?
+      def title: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (Description)?, ?id: (::String)?, ?schedules: (::Array[PaymentSchedule])?, ?title: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PaymentUpdateRequest
+    class PaymentUpdateRequest < UCP::Model
+      def instruments: () -> (::Array[SelectedPaymentInstrument])?
+      def selected_term_id: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?instruments: (::Array[SelectedPaymentInstrument])?, ?selected_term_id: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PermalinkBusinessSchema
+    class PermalinkBusinessSchema < UCP::Model
+      def config: () -> (PermalinkConfig)?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (PermalinkConfig)?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PermalinkConfig
+    class PermalinkConfig < UCP::Model
+      def endpoint: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?endpoint: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PermalinkEndpoint
+    class PermalinkEndpoint < UCP::Value
+    end
+    # #/components/schemas/PermalinkPlatformSchema
+    class PermalinkPlatformSchema < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PermalinkResponseSchema
+    class PermalinkResponseSchema < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def extends: () -> (untyped)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?extends: (untyped)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PickupMethod
+    class PickupMethod < UCP::Model
+      def destinations: () -> (::Array[LocationDestination])?
+      def groups: () -> (::Array[FulfillmentGroup])?
+      def id: () -> (::String)?
+      def line_item_ids: () -> (::Array[::String])?
+      def selected_destination_id: () -> (untyped)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?destinations: (::Array[LocationDestination])?, ?groups: (::Array[FulfillmentGroup])?, ?id: (::String)?, ?line_item_ids: (::Array[::String])?, ?selected_destination_id: (untyped)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PickupMethodCreateRequest
+    class PickupMethodCreateRequest < UCP::Model
+      def groups: () -> (::Array[FulfillmentGroupCreateRequest])?
+      def selected_destination_id: () -> (untyped)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?groups: (::Array[FulfillmentGroupCreateRequest])?, ?selected_destination_id: (untyped)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PickupMethodUpdateRequest
+    class PickupMethodUpdateRequest < UCP::Model
+      def groups: () -> (::Array[FulfillmentGroupUpdateRequest])?
+      def id: () -> (::String)?
+      def line_item_ids: () -> (::Array[::String])?
+      def selected_destination_id: () -> (untyped)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?groups: (::Array[FulfillmentGroupUpdateRequest])?, ?id: (::String)?, ?line_item_ids: (::Array[::String])?, ?selected_destination_id: (untyped)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PlatformFulfillmentConfig
+    class PlatformFulfillmentConfig < UCP::Model
+      def supports_multi_group: () -> (bool)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?supports_multi_group: (bool)?, **untyped) -> void
+    end
+    # #/components/schemas/Policy
+    class Policy < UCP::Model
+      def applies_to: () -> (::Array[::String])?
+      def description: () -> (Description)?
+      def type: () -> (::String)?
+      def url: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?applies_to: (::Array[::String])?, ?description: (Description)?, ?type: (::String)?, ?url: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PostalAddress
+    class PostalAddress < UCP::Model
+      def address_country: () -> (::String)?
+      def address_locality: () -> (::String)?
+      def address_region: () -> (::String)?
+      def extended_address: () -> (::String)?
+      def first_name: () -> (::String)?
+      def last_name: () -> (::String)?
+      def phone_number: () -> (::String)?
+      def postal_code: () -> (::String)?
+      def street_address: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address_country: (::String)?, ?address_locality: (::String)?, ?address_region: (::String)?, ?extended_address: (::String)?, ?first_name: (::String)?, ?last_name: (::String)?, ?phone_number: (::String)?, ?postal_code: (::String)?, ?street_address: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Price
+    class Price < UCP::Model
+      def amount: () -> (::Integer)?
+      def currency: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?currency: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/PriceFilter
+    class PriceFilter < UCP::Model
+      def max: () -> (::Integer)?
+      def min: () -> (::Integer)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?max: (::Integer)?, ?min: (::Integer)?, **untyped) -> void
+    end
+    # #/components/schemas/PriceRange
+    class PriceRange < UCP::Model
+      def max: () -> (Price)?
+      def min: () -> (Price)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?max: (Price)?, ?min: (Price)?, **untyped) -> void
+    end
+    # #/components/schemas/Product
+    class Product < UCP::Model
+      def categories: () -> (::Array[Category])?
+      def description: () -> (Description)?
+      def handle: () -> (::String)?
+      def id: () -> (::String)?
+      def list_price_range: () -> (PriceRange)?
+      def media: () -> (::Array[untyped])?
+      def metadata: () -> (::Hash[::String, untyped])?
+      def options: () -> (::Array[ProductOption])?
+      def price_range: () -> (PriceRange)?
+      def rating: () -> (Rating)?
+      def tags: () -> (::Array[::String])?
+      def title: () -> (::String)?
+      def url: () -> (::String)?
+      def variants: () -> (::Array[Variant])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?categories: (::Array[Category])?, ?description: (Description)?, ?handle: (::String)?, ?id: (::String)?, ?list_price_range: (PriceRange)?, ?media: (::Array[untyped])?, ?metadata: (::Hash[::String, untyped])?, ?options: (::Array[ProductOption])?, ?price_range: (PriceRange)?, ?rating: (Rating)?, ?tags: (::Array[::String])?, ?title: (::String)?, ?url: (::String)?, ?variants: (::Array[Variant])?, **untyped) -> void
+    end
+    # #/components/schemas/ProductOption
+    class ProductOption < UCP::Model
+      def name: () -> (::String)?
+      def values: () -> (::Array[OptionValue])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?name: (::String)?, ?values: (::Array[OptionValue])?, **untyped) -> void
+    end
+    # #/components/schemas/Profile
+    class Profile < UCP::Model
+      def keys: () -> (::Array[JwkPublicKey])?
+      def ucp: () -> (UcpBase)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?keys: (::Array[JwkPublicKey])?, ?ucp: (UcpBase)?, **untyped) -> void
+    end
+    # #/components/schemas/ProfileBase
+    class ProfileBase < UCP::Model
+      def keys: () -> (::Array[JwkPublicKey])?
+      def ucp: () -> (UcpBase)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?keys: (::Array[JwkPublicKey])?, ?ucp: (UcpBase)?, **untyped) -> void
+    end
+    # #/components/schemas/ProfileBusinessSchema
+    class ProfileBusinessSchema < UCP::Model
+      def keys: () -> (::Array[JwkPublicKey])?
+      def ucp: () -> (UcpBusinessSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?keys: (::Array[JwkPublicKey])?, ?ucp: (UcpBusinessSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/ProfilePlatformSchema
+    class ProfilePlatformSchema < UCP::Model
+      def keys: () -> (::Array[JwkPublicKey])?
+      def ucp: () -> (UcpPlatformSchema)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?keys: (::Array[JwkPublicKey])?, ?ucp: (UcpPlatformSchema)?, **untyped) -> void
+    end
+    # #/components/schemas/Provider
+    class Provider < UCP::Value
+    end
+    # #/components/schemas/ProviderBase
+    class ProviderBase < UCP::Model
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/QuantityUnit
+    class QuantityUnit < UCP::Model
+      def display_text: () -> (::String)?
+      def increment: () -> (::Integer)?
+      def scale: () -> (::Integer)?
+      def unit: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?display_text: (::String)?, ?increment: (::Integer)?, ?scale: (::Integer)?, ?unit: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Rating
+    class Rating < UCP::Model
+      def count: () -> (::Integer)?
+      def scale_max: () -> (::Numeric)?
+      def scale_min: () -> (::Numeric)?
+      def field_value: () -> (::Numeric)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?count: (::Integer)?, ?scale_max: (::Numeric)?, ?scale_min: (::Numeric)?, ?field_value: (::Numeric)?, **untyped) -> void
+    end
+    # #/components/schemas/RequestConstraints
+    class RequestConstraints < UCP::Model
+      def any_of: () -> (::Array[ConstraintExpression])?
+      def path: () -> (::String)?
+      def properties: () -> (::Hash[::String, untyped])?
+      def required: () -> (::Array[::String])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?any_of: (::Array[ConstraintExpression])?, ?path: (::String)?, ?properties: (::Hash[::String, untyped])?, ?required: (::Array[::String])?, **untyped) -> void
+    end
+    # #/components/schemas/Requires
+    class Requires < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def protocol: () -> (VersionConstraint)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?protocol: (VersionConstraint)?, **untyped) -> void
+    end
+    # #/components/schemas/ResponseCartSchema
+    class ResponseCartSchema < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> ("success" | "error")?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: ("success" | "error")?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ResponseCatalogSchema
+    class ResponseCatalogSchema < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> ("success" | "error")?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: ("success" | "error")?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ResponseCheckoutSchema
+    class ResponseCheckoutSchema < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> ("success" | "error")?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: ("success" | "error")?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ResponseLocationSchema
+    class ResponseLocationSchema < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> ("success" | "error")?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: ("success" | "error")?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ResponseOrderSchema
+    class ResponseOrderSchema < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> ("success" | "error")?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: ("success" | "error")?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ReverseDomainName
+    class ReverseDomainName < UCP::Value
+    end
+    # #/components/schemas/RewardAmount
+    class RewardAmount < UCP::Value
+    end
+    # #/components/schemas/RewardCurrency
+    class RewardCurrency < UCP::Model
+      def code: () -> (::String)?
+      def decimal_places: () -> (::Integer)?
+      def name: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?code: (::String)?, ?decimal_places: (::Integer)?, ?name: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ScopePolicy
+    class ScopePolicy < UCP::Model
+      def description: () -> (Description)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?description: (Description)?, **untyped) -> void
+    end
+    # #/components/schemas/ScopeToken
+    class ScopeToken < UCP::Value
+    end
+    # #/components/schemas/SearchFilters
+    class SearchFilters < UCP::Model
+      def categories: () -> (::Array[::String])?
+      def price: () -> (PriceFilter)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?categories: (::Array[::String])?, ?price: (PriceFilter)?, **untyped) -> void
+    end
+    # #/components/schemas/SelectedOption
+    class SelectedOption < UCP::Model
+      def id: () -> (::String)?
+      def label: () -> (::String)?
+      def name: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?id: (::String)?, ?label: (::String)?, ?name: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/SelectedPaymentInstrument
+    class SelectedPaymentInstrument < UCP::Model
+      def amount: () -> (::Integer)?
+      def billing_address: () -> (PostalAddress)?
+      def credential: () -> (PaymentCredential)?
+      def field_display: () -> (::Hash[::String, untyped])?
+      def handler_id: () -> (::String)?
+      def id: () -> (::String)?
+      def selected: () -> (bool)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?billing_address: (PostalAddress)?, ?credential: (PaymentCredential)?, ?field_display: (::Hash[::String, untyped])?, ?handler_id: (::String)?, ?id: (::String)?, ?selected: (bool)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ServiceBase
+    class ServiceBase < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def endpoint: () -> (::String)?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def transport: () -> ("rest" | "mcp" | "a2a" | "embedded")?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?endpoint: (::String)?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?transport: ("rest" | "mcp" | "a2a" | "embedded")?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ServiceBusinessSchema
+    class ServiceBusinessSchema < UCP::Value
+    end
+    # #/components/schemas/ServicePlatformSchema
+    class ServicePlatformSchema < UCP::Value
+    end
+    # #/components/schemas/ServiceResponseSchema
+    class ServiceResponseSchema < UCP::Value
+    end
+    # #/components/schemas/ShippingDestination
+    class ShippingDestination < UCP::Model
+      def address_country: () -> (::String)?
+      def address_locality: () -> (::String)?
+      def address_region: () -> (::String)?
+      def extended_address: () -> (::String)?
+      def first_name: () -> (::String)?
+      def id: () -> (::String)?
+      def last_name: () -> (::String)?
+      def phone_number: () -> (::String)?
+      def postal_code: () -> (::String)?
+      def street_address: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address_country: (::String)?, ?address_locality: (::String)?, ?address_region: (::String)?, ?extended_address: (::String)?, ?first_name: (::String)?, ?id: (::String)?, ?last_name: (::String)?, ?phone_number: (::String)?, ?postal_code: (::String)?, ?street_address: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ShippingDestinationCreateRequest
+    class ShippingDestinationCreateRequest < UCP::Model
+      def address_country: () -> (::String)?
+      def address_locality: () -> (::String)?
+      def address_region: () -> (::String)?
+      def extended_address: () -> (::String)?
+      def first_name: () -> (::String)?
+      def id: () -> (::String)?
+      def last_name: () -> (::String)?
+      def phone_number: () -> (::String)?
+      def postal_code: () -> (::String)?
+      def street_address: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address_country: (::String)?, ?address_locality: (::String)?, ?address_region: (::String)?, ?extended_address: (::String)?, ?first_name: (::String)?, ?id: (::String)?, ?last_name: (::String)?, ?phone_number: (::String)?, ?postal_code: (::String)?, ?street_address: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ShippingDestinationUpdateRequest
+    class ShippingDestinationUpdateRequest < UCP::Model
+      def address_country: () -> (::String)?
+      def address_locality: () -> (::String)?
+      def address_region: () -> (::String)?
+      def extended_address: () -> (::String)?
+      def first_name: () -> (::String)?
+      def id: () -> (::String)?
+      def last_name: () -> (::String)?
+      def phone_number: () -> (::String)?
+      def postal_code: () -> (::String)?
+      def street_address: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?address_country: (::String)?, ?address_locality: (::String)?, ?address_region: (::String)?, ?extended_address: (::String)?, ?first_name: (::String)?, ?id: (::String)?, ?last_name: (::String)?, ?phone_number: (::String)?, ?postal_code: (::String)?, ?street_address: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ShippingMethod
+    class ShippingMethod < UCP::Model
+      def destinations: () -> (::Array[ShippingDestination])?
+      def groups: () -> (::Array[FulfillmentGroup])?
+      def id: () -> (::String)?
+      def line_item_ids: () -> (::Array[::String])?
+      def selected_destination_id: () -> (untyped)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?destinations: (::Array[ShippingDestination])?, ?groups: (::Array[FulfillmentGroup])?, ?id: (::String)?, ?line_item_ids: (::Array[::String])?, ?selected_destination_id: (untyped)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ShippingMethodCreateRequest
+    class ShippingMethodCreateRequest < UCP::Model
+      def destinations: () -> (::Array[ShippingDestinationCreateRequest])?
+      def groups: () -> (::Array[FulfillmentGroupCreateRequest])?
+      def selected_destination_id: () -> (untyped)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?destinations: (::Array[ShippingDestinationCreateRequest])?, ?groups: (::Array[FulfillmentGroupCreateRequest])?, ?selected_destination_id: (untyped)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/ShippingMethodUpdateRequest
+    class ShippingMethodUpdateRequest < UCP::Model
+      def destinations: () -> (::Array[ShippingDestinationUpdateRequest])?
+      def groups: () -> (::Array[FulfillmentGroupUpdateRequest])?
+      def id: () -> (::String)?
+      def line_item_ids: () -> (::Array[::String])?
+      def selected_destination_id: () -> (untyped)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?destinations: (::Array[ShippingDestinationUpdateRequest])?, ?groups: (::Array[FulfillmentGroupUpdateRequest])?, ?id: (::String)?, ?line_item_ids: (::Array[::String])?, ?selected_destination_id: (untyped)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Signals
+    class Signals < UCP::Model
+      def dev_ucp_buyer_ip: () -> (::String)?
+      def dev_ucp_user_agent: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?dev_ucp_buyer_ip: (::String)?, ?dev_ucp_user_agent: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/SignedAmount
+    class SignedAmount < UCP::Value
+    end
+    # #/components/schemas/Success
+    class Success < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/TimeInterval
+    class TimeInterval < UCP::Model
+      def closes: () -> (::String)?
+      def opens: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?closes: (::String)?, ?opens: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/TokenCredential
+    class TokenCredential < UCP::Model
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Total
+    class Total < UCP::Model
+      def amount: () -> (::Integer)?
+      def display_text: () -> (::String)?
+      def type: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?display_text: (::String)?, ?type: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Totals
+    class Totals < UCP::Value
+    end
+    # #/components/schemas/UcpAgent
+    class UcpAgent < UCP::Model
+      def profile: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?profile: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/UcpBase
+    class UcpBase < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> ("success" | "error")?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: ("success" | "error")?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/UcpBusinessSchema
+    class UcpBusinessSchema < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> ("success" | "error")?
+      def supported_versions: () -> (::Hash[::String, untyped])?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: ("success" | "error")?, ?supported_versions: (::Hash[::String, untyped])?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/UcpEntity
+    class UcpEntity < UCP::Model
+      def config: () -> (::Hash[::String, untyped])?
+      def id: () -> (::String)?
+      def schema: () -> (::String)?
+      def spec: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?config: (::Hash[::String, untyped])?, ?id: (::String)?, ?schema: (::String)?, ?spec: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/UcpError
+    class UcpError < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> (::String)?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: (::String)?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/UcpPlatformSchema
+    class UcpPlatformSchema < UCP::Model
+      def capabilities: () -> (::Hash[::String, untyped])?
+      def map_order: () -> (MapOrder)?
+      def payment_handlers: () -> (::Hash[::String, untyped])?
+      def services: () -> (::Hash[::String, untyped])?
+      def status: () -> ("success" | "error")?
+      def version: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?capabilities: (::Hash[::String, untyped])?, ?map_order: (MapOrder)?, ?payment_handlers: (::Hash[::String, untyped])?, ?services: (::Hash[::String, untyped])?, ?status: ("success" | "error")?, ?version: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Unit
+    class Unit < UCP::Model
+      def display_text: () -> (::String)?
+      def scale: () -> (::Integer)?
+      def unit: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?display_text: (::String)?, ?scale: (::Integer)?, ?unit: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/UnitPrice
+    class UnitPrice < UCP::Model
+      def amount: () -> (::Integer)?
+      def currency: () -> (::String)?
+      def measure: () -> (::Hash[::String, untyped])?
+      def reference: () -> (::Hash[::String, untyped])?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?amount: (::Integer)?, ?currency: (::String)?, ?measure: (::Hash[::String, untyped])?, ?reference: (::Hash[::String, untyped])?, **untyped) -> void
+    end
+    # #/components/schemas/ValueConstraint
+    class ValueConstraint < UCP::Value
+    end
+    # #/components/schemas/Variant
+    class Variant < UCP::Model
+      def availability: () -> (Availability)?
+      def barcodes: () -> (::Array[::Hash[::String, untyped]])?
+      def categories: () -> (::Array[Category])?
+      def description: () -> (Description)?
+      def handle: () -> (::String)?
+      def id: () -> (::String)?
+      def list_price: () -> (Price)?
+      def media: () -> (::Array[untyped])?
+      def metadata: () -> (::Hash[::String, untyped])?
+      def options: () -> (::Array[SelectedOption])?
+      def price: () -> (Price)?
+      def quantity_unit: () -> (QuantityUnit)?
+      def rating: () -> (Rating)?
+      def seller: () -> (::Hash[::String, untyped])?
+      def sku: () -> (::String)?
+      def tags: () -> (::Array[::String])?
+      def title: () -> (::String)?
+      def unit_price: () -> (UnitPrice)?
+      def url: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?availability: (Availability)?, ?barcodes: (::Array[::Hash[::String, untyped]])?, ?categories: (::Array[Category])?, ?description: (Description)?, ?handle: (::String)?, ?id: (::String)?, ?list_price: (Price)?, ?media: (::Array[untyped])?, ?metadata: (::Hash[::String, untyped])?, ?options: (::Array[SelectedOption])?, ?price: (Price)?, ?quantity_unit: (QuantityUnit)?, ?rating: (Rating)?, ?seller: (::Hash[::String, untyped])?, ?sku: (::String)?, ?tags: (::Array[::String])?, ?title: (::String)?, ?unit_price: (UnitPrice)?, ?url: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/Version
+    class Version < UCP::Value
+    end
+    # #/components/schemas/VersionConstraint
+    class VersionConstraint < UCP::Model
+      def max: () -> (::String)?
+      def min: () -> (::String)?
+      def initialize: (::Hash[untyped, untyped]) -> void
+                    | (?max: (::String)?, ?min: (::String)?, **untyped) -> void
+    end
+    # #/components/schemas/WarningCode
+    class WarningCode < UCP::Value
+    end
+  end
+end

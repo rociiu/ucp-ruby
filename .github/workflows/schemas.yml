@@ -1,0 +1,30 @@
+name: Review specification upgrade
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable release date (YYYY-MM-DD)
+        required: true
+permissions:
+  contents: read
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - run: ruby tools/select_release.rb "$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
+      - run: bundle exec rake schemas:compile schemas:generate
+      - run: bundle exec rake schemas:verify spec types build
+      - if: always()
+        run: git diff --binary > upgrade.patch
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schema-review
+          path: upgrade.patch
