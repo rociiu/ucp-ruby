@@ -15,6 +15,22 @@ RSpec.describe UCP::Client do
              capabilities: { "dev.ucp.shopping.checkout" => [entry] }, payment_handlers: {} } }
   end
 
+  it "rejects an unregistered extension before sending a bodyless cancellation" do
+    platform = profile(true)
+    business = profile(false)
+    [platform, business].each do |document|
+      document[:ucp][:capabilities]["com.example.club"] = [
+        { version: UCP::SPEC_VERSION, extends: "dev.ucp.shopping.checkout",
+          spec: "https://example.com/spec", schema: "https://example.com/club" }
+      ]
+    end
+    caller = described_class.new(business_url: url, platform_profile_url: "https://agent.example",
+                                 platform: platform, http: http)
+    expect(http).to receive(:call).once.with(method: "GET", url: "#{url}/.well-known/ucp", headers: {})
+                                  .and_return(UCP::HTTP::Response.new(200, {}, JSON.generate(business)))
+    expect { caller.checkout.cancel("chk_123") }.to raise_error(UCP::UnsupportedCapabilityError)
+  end
+
   it "uses discovered routes, caches both profiles and shares no request state" do
     allow(http).to receive(:call) do |args|
       data = case args[:url]

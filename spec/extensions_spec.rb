@@ -28,6 +28,8 @@ RSpec.describe UCP::Extensions do
     root = "dev.ucp.shopping.checkout"
     registry.register(name: "com.example.club", schema: { "$defs" => { root => { allOf: [{ required: ["club"] }] } } })
     active = { "com.example.club" => {} }
+    registry.validate!(nil, capabilities: active, root: root)
+    expect { registry.validate!(nil, capabilities: active, root: "other") }.to raise_error(UCP::UnsupportedCapabilityError)
     registry.validate!({ club: 1 }, capabilities: active, root: root)
     expect { registry.validate!({}, capabilities: active, root: root) }.to raise_error(UCP::ValidationError)
     expect { registry.validate!({}, capabilities: active, root: "other") }.to raise_error(UCP::UnsupportedCapabilityError)

@@ -73,27 +73,31 @@ module UCP
 
       def validate!(payload, capabilities:, root: nil)
         data = Wire.copy(payload)
-        return unless data.is_a?(Hash)
 
         schemas = @lock.synchronize { @schemas.dup }
         capabilities.each_key do |name|
           raise UnsupportedCapabilityError unless name.start_with?("dev.ucp.") || schemas.key?(name)
         end
         schemas.each do |name, (_, validators)|
-          next unless data.key?(name) || capabilities.key?(name)
+          next unless capabilities.key?(name) || (data.is_a?(Hash) && data.key?(name))
 
           raise UnsupportedCapabilityError unless capabilities.key?(name)
 
           validator = validators[root] || validators[nil]
           raise UnsupportedCapabilityError unless validator
-          next if validator.valid?(data)
 
-          failure = Validation::Failure.new("", "", "extension", "Extension validation failed")
-          raise ValidationError, [failure]
+          validate_overlay!(validator, data) if data.is_a?(Hash)
         end
       end
 
       private
+
+      def validate_overlay!(validator, data)
+        return if validator.valid?(data)
+
+        failure = Validation::Failure.new("", "", "extension", "Extension validation failed")
+        raise ValidationError, [failure]
+      end
 
       # Registration accepts trusted, self-contained JSON Schema overlays only.
       def check_refs(node)
