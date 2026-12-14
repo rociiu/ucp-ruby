@@ -24,3 +24,6 @@ Metrics/PerceivedComplexity:
   Max: 12
 Naming/PredicateMethod:
   AllowedMethods: ["check!"]
+# Bundler loads this entry point by the exact gem name.
+Naming/FileName:
+  Exclude: ["lib/ucp-ruby.rb"]

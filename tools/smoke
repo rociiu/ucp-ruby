@@ -16,6 +16,7 @@ if [[ ${OFFLINE:-} == 1 ]]; then
 else
   gem install --no-document ./ucp-ruby-*.gem
 fi
+ruby -rucp-ruby -e 'abort unless UCP::VERSION == Gem.loaded_specs.fetch("ucp-ruby").version.to_s && UCP::Client'
 ruby "$root/examples/checkout.rb"
 ruby -rucp -e 'abort unless UCP::Specification.manifest["schemas"].include?("Checkout") && File.exist?(File.join(UCP::Specification::ROOT,"sig/models.rbs"))'
 ruby -rucp -e '
