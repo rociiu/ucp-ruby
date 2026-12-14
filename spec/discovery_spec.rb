@@ -49,6 +49,17 @@ RSpec.describe UCP::Discovery do
     2.times { client.fetch(origin) }
   end
 
+  it "keeps no-cache across a 304 until a new policy replaces it" do
+    initial = profile({}, { "etag" => "x", "cache-control" => "no-cache" })
+    unchanged = UCP::HTTP::Response.new(304, {}, "")
+    cacheable = UCP::HTTP::Response.new(304, { "cache-control" => "max-age=30" }, "")
+    expect(http).to receive(:call).with(hash_including(headers: {})).once.and_return(initial)
+    expect(http).to receive(:call).with(hash_including(headers: { "If-None-Match" => "x" })).twice
+                                  .and_return(unchanged, cacheable)
+    first = discovery.fetch(origin)
+    3.times { expect(discovery.fetch(origin)).to equal(first) }
+  end
+
   it "bounds retained profiles" do
     cache = described_class::Cache.new(limit: 1)
     cache["a"] = 1

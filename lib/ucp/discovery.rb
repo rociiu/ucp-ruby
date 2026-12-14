@@ -26,7 +26,7 @@ module UCP
       end
     end
 
-    Entry = Data.define(:profile, :expires, :validators)
+    Entry = Data.define(:profile, :expires, :validators, :cache_control)
     TYPES = { business: "ProfileBusinessSchema", platform: "ProfilePlatformSchema" }.freeze
 
     def initialize(http: HTTP.new, cache: Cache.new, ttl: 60, clock: lambda {
@@ -80,12 +80,13 @@ module UCP
       validators = (entry&.validators || {}).dup
       validators["If-None-Match"] = headers["etag"] if headers["etag"]
       validators["If-Modified-Since"] = headers["last-modified"] if headers["last-modified"]
-      control = headers["cache-control"].to_s.downcase
+      control = headers.fetch("cache-control") { entry&.cache_control }.to_s.downcase.freeze
       max_age = control[/\bmax-age=(\d+)/, 1]
       ttl = max_age ? [@ttl, max_age.to_i - headers["age"].to_i].min : @ttl
       ttl = 0 if control.include?("no-cache")
-      @cache[key] = Entry.new(profile, @clock.call + ttl, validators.freeze) unless control.include?("no-store")
-      @cache[key] = nil if control.include?("no-store")
+      @cache[key] = unless control.include?("no-store")
+                      Entry.new(profile, @clock.call + ttl, validators.freeze, control)
+                    end
     end
 
     def parse(response, schema)
